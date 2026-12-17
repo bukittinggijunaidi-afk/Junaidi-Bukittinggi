@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 3: Kandungan Q.S. An-Nisa/4:59 & An-Nahl/16:64 - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 1 | PERTEMUAN 3</p>
+            <h1>Memahami Kandungan dan Pesan Mendalam Q.S. An-Nisa/4:59 dan Q.S. An-Nahl/16:64</h1>
+            <p>Analisis Tafsir, Hadis Pendukung, dan Implementasi Nilai dalam Kehidupan Modern</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Setelah mempelajari cara membaca yang benar (tajwid) dan menghafal ayat-ayat pilihan, langkah selanjutnya dalam pembelajaran mendalam (<em>Deep Learning</em>) adalah <strong>memahami kandungan</strong> dan <strong>menginternalisasi pesan</strong> di balik ayat tersebut. </p>
+                <p>Pada pertemuan ini, kita akan menggunakan pendekatan <em>Inquiry Learning</em> (pembelajaran berbasis penemuan) untuk menggali makna Q.S. An-Nisa/4:59 tentang hierarki ketaatan dan mekanisme penyelesaian konflik, serta Q.S. An-Nahl/16:64 tentang fungsi Al-Qur'an sebagai penjelas (<em>tibyan</em>) dan rahmat. Pemahaman ini akan dikaitkan langsung dengan tantangan kehidupan remaja di era digital.</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an, Hadis, dan Terjemahan</h2>
+                
+                <h3>1. Q.S. An-Nisa/4:59 (Tentang Ketaatan dan Ulil Amri)</h3>
+                <div class="arabic-text">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ ۖ فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا
+                </div>
+                <div class="translation">
+                    "Wahai orang-orang yang beriman! Taatilah Allah dan taatilah Rasul (Muhammad), dan <span class="highlight">Ulil Amri</span> (pemegang kekuasaan) di antara kamu. Kemudian, jika kamu berbeda pendapat tentang sesuatu, maka kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (Sunnahnya), jika kamu beriman kepada Allah dan hari kemudian. Yang demikian itu, lebih utama (bagimu) dan lebih baik akibatnya."
+                </div>
+
+                <h3>2. Q.S. An-Nahl/16:64 (Tentang Fungsi Al-Qur'an)</h3>
+                <div class="arabic-text">
+                    وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ ۙ وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ
+                </div>
+                <div class="translation">
+                    "Dan Kami tidak menurunkan kepadamu (Muhammad) Kitab (Al-Qur'an) ini, melainkan agar kamu dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan menjadi <span class="highlight">petunjuk (Hudan)</span> dan <span class="highlight">rahmat (Rahmah)</span> bagi kaum yang beriman."
+                </div>
+
+                <h3>3. Hadis Pendukung (Riwayat Tirmidzi)</h3>
+                <div class="arabic-text">
+                    تَرَكْتُ فِيكُمْ أَمْرَيْنِ لَنْ تَضِلُّوا مَا تَمَسَّكْتُمْ بِهِمَا: كِتَابَ اللَّهِ وَسُنَّةَ نَبِيِّهِ
+                </div>
+                <div class="translation">
+                    "Aku tinggalkan untuk kalian dua perkara, kalian tidak akan tersesat selama berpegang teguh kepadanya: Kitabullah (Al-Qur'an) dan Sunnah Nabi-Nya." (HR. Tirmidzi)
+                </div>
+            </section>
+
+            <!-- ANALISIS KANDUNGAN -->
+            <section id="analisis">
+                <h2>🧠 Analisis Kandungan dan Pesan Mendalam</h2>
+                <p>Berdasarkan penelusuran tafsir (seperti Tafsir Al-Misbah dan Tafsir Ibnu Katsir), berikut adalah pemetaan pesan kunci dari kedua ayat tersebut:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek Analisis</th>
+                            <th>Q.S. An-Nisa/4:59</th>
+                            <th>Q.S. An-Nahl/16:64</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tema Utama</strong></td>
+                            <td>Hierarki Ketaatan & Penyelesaian Konflik</td>
+                            <td>Fungsi Al-Qur'an sebagai Solusi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kata Kunci</strong></td>
+                            <td><em>Athi'u</em> (Taatilah), <em>Ulil Amri</em> (Pemimpin), <em>Tanaza'tum</em> (Berselisih), <em>Rudduhu</em> (Kembalikan)</td>
+                            <td><em>Li-tubayyina</em> (Agar kamu menjelaskan), <em>Hudan</em> (Petunjuk), <em>Rahmah</em> (Rahmat)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pesan Praktis</strong></td>
+                            <td>Ketaatan kepada pemimpin (guru, orang tua, pemerintah) selama tidak bertentangan dengan syariat. Jika ada perselisihan, rujukan akhirnya adalah Al-Qur'an dan Hadis, bukan emosi atau hoaks.</td>
+                            <td>Al-Qur'an bukan sekadar buku bacaan, melainkan "peta" untuk menyelesaikan kebingungan (perselisihan) dan sumber ketenangan jiwa (rahmat).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Contoh Konkret & Kaitan dengan Profil Pelajar Pancasila (Deep Learning)</h4>
+                    <p><strong>Dimensi Bernalar Kritis:</strong> Di era media sosial, sering terjadi "perselisihan" (<em>tanaza'tum</em>) berupa penyebaran berita hoaks atau ujaran kebencian. Q.S. An-Nisa: 59 mengajarkan kita untuk tidak langsung ikut-ikutan (tabayyun/verifikasi), melainkan "mengembalikan" kebenarannya kepada sumber yang terpercaya (Al-Qur'an, Hadis, atau fakta yang valid). Ini adalah bentuk nyata dari berpikir kritis dan literasi digital yang Islami.</p>
+                    <p><strong>Dimensi Bergotong Royong:</strong> Mematuhi <em>Ulil Amri</em> (seperti ketua kelas atau guru) menciptakan ketertiban yang memungkinkan proses belajar bersama berjalan harmonis.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Tafsir Al-Misbah: Pesan, Kesan, dan Keserasian Al-Qur'an</em>. Jakarta: Lentera Hati.</li>
+                    <li>Al-Qur'an dan Terjemahannya. (2019). Jakarta: Kementerian Agama RI.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 3</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang kandungan ayat dan relevansinya. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 3 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Berdasarkan Q.S. An-Nisa/4:59, urutan ketaatan yang benar adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Ulil Amri, kemudian Rasul, kemudian Allah</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Allah, Rasul, dan Ulil Amri</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Rasul, Ulil Amri, kemudian Allah</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Ulil Amri saja, tanpa syarat</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Kata <em>"Tanaza'tum"</em> dalam Q.S. An-Nisa/4:59 memiliki arti...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Bersatu padu</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Berbeda pendapat atau berselisih</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Bertaubat kepada Allah</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Menuntut ilmu</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Dalam Q.S. An-Nahl/16:64, Al-Qur'an diturunkan dengan fungsi sebagai <em>"Hudan"</em>, yang artinya...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Petunjuk</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Azab</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Rahmat</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Penjelas</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Hadis yang menyatakan "Aku tinggalkan untuk kalian dua perkara..." menyebutkan dua pedoman tersebut adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Akal sehat dan tradisi masyarakat</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Kitabullah (Al-Qur'an) dan Sunnah Nabi</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Ijtihad ulama dan pendapat para sahabat</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Peraturan pemerintah dan adat istiadat</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Sikap yang mencerminkan pemahaman Q.S. An-Nisa/4:59 di era digital adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Langsung membagikan berita yang belum jelas sumbernya</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Mengikuti semua pendapat yang viral di media sosial</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Melakukan verifikasi (tabayyun) sebelum menyimpulkan suatu informasi</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Menghindari penggunaan teknologi sama sekali</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan makna "Ulil Amri" dalam konteks kehidupan seorang pelajar di sekolah! Berikan 2 contoh konkret ketaatan kepada Ulil Amri di lingkungan sekolah! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Bagaimana Q.S. An-Nahl/16:64 dapat menjadi solusi ketika kamu menemukan dua informasi yang bertentangan (perselisihan) di internet? Jelaskan langkah-langkah yang akan kamu lakukan! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Refleksikan diri Anda: Sejauh mana Anda telah menerapkan nilai "kembali kepada Al-Qur'an dan Hadis" ketika menghadapi masalah atau konflik dengan teman? Tuliskan satu pengalaman atau komitmen Anda! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="2.html" class="btn-nav">← Pertemuan 2: Menghafal Ayat</a>
+                <a href="4.html" class="btn-nav">Pertemuan 4: Aplikasi Kehidupan →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

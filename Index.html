@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Masakan Minangkabau yang Mendunia - Zadiarmi (Uni Emi)</title>
+    <style>
+        :root {
+            /* Palet Warna Tema Kuliner Minangkabau */
+            --primary-red: #8B0000;      /* Merah Cabai / Rendang */
+            --accent-gold: #D4AF37;      /* Emas Rempah / Kemewahan */
+            --fresh-green: #2E5A38;      /* Hijau Daun Kunyit / Alam */
+            --bg-cream: #FFF8E7;         /* Krem Santan / Nasi */
+            --text-dark: #2C2C2C;        /* Teks Utama */
+            --text-light: #F9F9F9;       /* Teks Terang */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-red);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #5a0000 100%);
+            color: var(--text-light);
+            padding: 4rem 5%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ==========================================
+           PETUNJUK PENGGANTIAN GAMBAR:
+           Ganti 'cover-buku.png' dengan file cover buku Anda.
+           Pastikan file berada di folder yang sama dengan file HTML ini.
+           ========================================== */
+        .book-cover {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 4px solid var(--accent-gold);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-red);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            background-color: #fff;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-gold);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-red);
+        }
+
+        /* Sections General */
+        section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: var(--primary-red);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        /* About Book */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--fresh-green);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Book Details Table */
+        .details-table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .details-table th, .details-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-table th {
+            background-color: var(--fresh-green);
+            color: white;
+            width: 35%;
+        }
+
+        .details-table tr:last-child td, .details-table tr:last-child th {
+            border-bottom: none;
+        }
+
+        /* Author Section */
+        .author-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 3rem;
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        /* ==========================================
+           PETUNJUK PENGGANTIAN GAMBAR:
+           Ganti 'photo-penulis.jpg' dengan foto Anda.
+           Pastikan file berada di folder yang sama dengan file HTML ini.
+           ========================================== */
+        .author-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .author-info h3 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-info .role {
+            color: var(--fresh-green);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Table of Contents */
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .toc-list li {
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-red);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .toc-list li:hover {
+            border-left-color: var(--accent-gold);
+            transform: translateX(5px);
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toc-list a::after {
+            content: '↗';
+            color: var(--primary-red);
+            font-size: 1.2rem;
+        }
+
+        .toc-list .chapter-num {
+            color: var(--fresh-green);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testi-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .testi-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-gold);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.5;
+        }
+
+        .testi-author {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+
+        .testi-role {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--fresh-green) 0%, #1a3d23 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 5%;
+            border-radius: 15px;
+            margin: 4rem auto;
+            max-width: 1200px;
+        }
+
+        .cta-section h2 {
+            color: var(--accent-gold);
+        }
+
+        .cta-section h2::after {
+            background-color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: #aaa;
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid, .author-section {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .author-photo {
+                margin: 0 auto;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">Tentang Buku</a></li>
+            <li><a href="#author">Penulis</a></li>
+            <li><a href="#toc">Daftar Isi</a></li>
+            <li><a href="#testi">Testimoni</a></li>
+            <li><a href="#cta">Pesan Sekarang</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <!-- GANTI GAMBAR DI SINI: Pastikan file 'cover-buku.png' ada di folder yang sama -->
+        <img src="cover-buku.png" alt="Cover Buku 12 Masakan Minangkabau yang Mendunia" class="book-cover">
+        
+        <div>
+            <h1>12 Masakan Minangkabau yang Mendunia</h1>
+            <p class="subtitle">Bahan, Rempah, dan Cara Pengolahannya</p>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">Dari Dapur Tradisi ke Meja Dunia — Memadukan Keaslian Rempah, Warisan Leluhur, dan Teknik Memasak Minangkabau dalam Satu Buku Komprehensif.</p>
+            <p style="margin-bottom: 2rem; font-weight: bold; color: var(--accent-gold);">Oleh: Zadiarmi (Uni Emi)</p>
+            
+            <a href="#cta" class="btn">📖 Pesan Buku Sekarang</a>
+            <a href="#toc" class="btn btn-outline">Baca Daftar Isi</a>
+        </div>
+    </header>
+
+    <!-- About Book -->
+    <section id="about">
+        <h2>Tentang Buku</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3 style="color: var(--fresh-green); margin-bottom: 1rem;">Mengapa Buku Ini Penting?</h3>
+                <p>Buku ini hadir sebagai jawaban atas tingginya minat masyarakat global terhadap kekayaan kuliner Nusantara, khususnya masakan Minangkabau yang telah diakui dunia. Disusun secara sistematis, buku ini memandu Anda memahami filosofi di balik setiap hidangan, mulai dari pemilihan bahan baku terbaik, racikan rempah rahasia, hingga teknik pengolahan autentik.</p>
+                <p>Ditulis oleh Zadiarmi (Uni Emi), seorang pegiat kuliner dan pelestari warisan masakan Minang dari Baso-Agam, buku ini memadukan kearifan lokal "Alam Takambang Jadi Guru" dengan instruksi memasak yang terukur dan mudah diikuti, baik oleh pemula maupun pecinta kuliner berpengalaman.</p>
+                <p>Buku ini menjadi referensi esensial bagi siapa saja yang ingin menguasai seni memasak Minangkabau, membuka usaha rumah makan, atau sekadar melestarikan warisan nenek moyang di dapur sendiri.</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h4>Panduan Rempah Autentik</h4>
+                    <p>Penjabaran detail tentang fungsi setiap rempah dan cara mengolahnya agar aroma dan rasa maksimal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👩‍🍳</div>
+                    <h4>Teknik Tradisional Terukur</h4>
+                    <p>Langkah-langkah konkret memasak (marandang, manggulai, balado) yang mudah diikuti di dapur modern.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h4>Filosofi & Sejarah</h4>
+                    <p>Setiap resep disertai cerita rakyat, makna adat, dan asal-usul masakan yang memperkaya wawasan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h4>Tips Profesional</h4>
+                    <p>Rahasia memilih bahan segar, substitusi bahan, dan penyajian ala restoran Padang bintang lima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Details -->
+    <section>
+        <h2>Detail Buku</h2>
+        <table class="details-table">
+            <tr>
+                <th>Judul</th>
+                <td>12 Masakan Minangkabau yang Mendunia: Bahan, Rempah, dan Cara Pengolahannya</td>
+            </tr>
+            <tr>
+                <th>Penulis</th>
+                <td>Zadiarmi (Uni Emi)</td>
+            </tr>
+            <tr>
+                <th>Homebase</th>
+                <td>Faradhiva-Home Baso-Agam</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td><a href="mailto:zadiarmi@gmail.com" style="color: var(--primary-red);">zadiarmi@gmail.com</a></td>
+            </tr>
+            <tr>
+                <th>Penerbit</th>
+                <td>Faradhiva-Home Press</td>
+            </tr>
+            <tr>
+                <th>Tahun Terbit</th>
+                <td>2026</td>
+            </tr>
+            <tr>
+                <th>Tebal</th>
+                <td>xvi + 320 halaman</td>
+            </tr>
+            <tr>
+                <th>Format</th>
+                <td>Cetak & Digital (E-Book)</td>
+            </tr>
+            <tr>
+                <th>Jumlah Bab</th>
+                <td>14 Bab Komprehensif</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Author Section -->
+    <section id="author">
+        <h2>Tentang Penulis</h2>
+        <div class="author-section">
+            <!-- GANTI GAMBAR DI SINI: Pastikan file 'photo-penulis.jpg' ada di folder yang sama -->
+            <img src="photo-penulis.jpg" alt="Photo Penulis Zadiarmi (Uni Emi)" class="author-photo">
+            <div class="author-info">
+                <h3>Zadiarmi (Uni Emi)</h3>
+                <span class="role">Pegiat Kuliner & Pelestari Warisan Masakan Minang</span>
+                <p>Berbasis di Faradhiva-Home, Baso-Agam, Sumatra Barat, Uni Emi telah mendedikasikan hidupnya untuk meneliti, mempraktikkan, dan mengajarkan keaslian masakan Minangkabau. Dengan latar belakang yang mendalam terhadap filosofi "Adat Basandi Syarak, Syarak Basandi Kitabullah", ia berhasil merumuskan resep-resep warisan Bundo Kanduang ke dalam format yang terstruktur dan mudah dipelajari oleh generasi modern.</p>
+                <p>Selain menulis, Uni Emi aktif mengadakan workshop memasak, pendampingan UMKM kuliner, dan pelestarian budaya makan bajamba. Buku ini adalah kristalisasi dari puluhan tahun pengalaman di dapur tradisional dan modern.</p>
+                <p style="margin-top: 1rem;">
+                    📧 <a href="mailto:zadiarmi@gmail.com" style="color: var(--primary-red);">zadiarmi@gmail.com</a><br>
+                    🏛️ <strong>Institusi:</strong> Faradhiva-Home Baso-Agam
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section id="toc">
+        <h2>Daftar Isi</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Terdiri dari 14 bab komprehensif — klik untuk membaca tiap bab (membuka di tab baru)</p>
+        <ul class="toc-list">
+            <li><a href="1.html" target="_blank"><span class="chapter-num">Bab 1</span> Minangkabau: Permata dari Puncak Bukit Barisan</a></li>
+            <li><a href="2.html" target="_blank"><span class="chapter-num">Bab 2</span> Keunikan Masakan Minangkabau: Warisan Rasa yang Mendunia</a></li>
+            <li><a href="3.html" target="_blank"><span class="chapter-num">Bab 3</span> Rendang Daging: Mahakarya Kuliner Dunia</a></li>
+            <li><a href="4.html" target="_blank"><span class="chapter-num">Bab 4</span> Dendeng Balado: Renyahnya Pedas yang Menggoda</a></li>
+            <li><a href="5.html" target="_blank"><span class="chapter-num">Bab 5</span> Dendeng Batokok: Aroma Asap dan Cabai Hijau</a></li>
+            <li><a href="6.html" target="_blank"><span class="chapter-num">Bab 6</span> Ayam Pop: Kelembutan dalam Kesederhanaan</a></li>
+            <li><a href="7.html" target="_blank"><span class="chapter-num">Bab 7</span> Ayam Cabai Hijau (Lado Mudo): Sensasi Pedas Segar</a></li>
+            <li><a href="8.html" target="_blank"><span class="chapter-num">Bab 8</span> Gulai Tunjang: Kolagen yang Meleleh di Mulut</a></li>
+            <li><a href="9.html" target="_blank"><span class="chapter-num">Bab 9</span> Gulai Kepala Ikan Kakap: Kemewahan Lautan</a></li>
+            <li><a href="10.html" target="_blank"><span class="chapter-num">Bab 10</span> Asam Padeh Ikan: Kesegaran Tanpa Santan</a></li>
+            <li><a href="11.html" target="_blank"><span class="chapter-num">Bab 11</span> Paru Goreng: Kerenyahan yang Adiktif</a></li>
+            <li><a href="12.html" target="_blank"><span class="chapter-num">Bab 12</span> Udang Balado: Manis Pedas dari Pesisir</a></li>
+            <li><a href="13.html" target="_blank"><span class="chapter-num">Bab 13</span> Gulai Itiak Lado Hijau: Penjinak Aroma Bebek yang Menggoda</a></li>
+            <li><a href="14.html" target="_blank"><span class="chapter-num">Bab 14</span> Tambunsu: Mahakarya Rumit dari Jeroan yang Memukau</a></li>
+        </ul>
+    </section>
+
+    <!-- Video / Cuplikan Section -->
+    <section>
+        <h2>Cuplikan & Inspirasi Dapur</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Tonton sekilas teknik memasak dan penjelasan mendalam dari penulis</p>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h4>Filosofi Rendang</h4>
+                <p>Penjelasan tentang kesabaran dalam proses "marandang" dan makna di balik setiap bumbu.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h4>Teknik Balado Sempurna</h4>
+                <p>Rahasia menumis cabai agar berminyak, merah mengkilap, dan tidak gosong.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h4>Seni Mengisi Tambunsu</h4>
+                <p>Demonstrasi langkah demi langkah mengisi usus sapi dengan adonan tahu-telur yang padat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testi">
+        <h2>Apa Kata Mereka?</h2>
+        <div class="testimonials">
+            <div class="testi-card">
+                <p>Buku yang sangat lengkap! Penjelasan tentang cara memilih rempah dan teknik 'marandang' sangat detail. Saya yang awalnya gagal membuat rendang, kini berhasil berkat panduan Uni Emi yang step-by-step.</p>
+                <div class="testi-author">Rina Susanti</div>
+                <div class="testi-role">Pengusaha Katering, Jakarta</div>
+            </div>
+            <div class="testi-card">
+                <p>Bab tentang Tambunsu dan Gulai Itiak Lado Hijau adalah harta karun. Jarang ada buku yang membahas teknik mengolah jeroan dan bebek dengan sedetail dan sebersih ini. Sangat direkomendasikan!</p>
+                <div class="testi-author">Chef Budi Santoso</div>
+                <div class="testi-role">Food Critic & Chef Profesional</div>
+            </div>
+            <div class="testi-card">
+                <p>Selain resep, saya sangat menghargai bab pembuka tentang filosofi alam dan adat Minangkabau. Buku ini bukan sekadar kumpulan resep, tapi juga pelestarian budaya yang dikemas dengan indah.</p>
+                <div class="testi-author">Dr. Ahmad Fauzi</div>
+                <div class="testi-role">Akademisi Budaya & Sejarah</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta-section">
+        <h2>🍛 Dapatkan Buku Ini Sekarang!</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Pesan buku "12 Masakan Minangkabau yang Mendunia" dan mulai perjalanan Anda menguasai seni kuliner warisan dunia langsung dari ahlinya.
+        </p>
+        <a href="mailto:zadiarmi@gmail.com?subject=Pemesanan%20Buku%2012%20Masakan%20Minangkabau" class="btn" style="background-color: var(--accent-gold); color: var(--primary-red);">🛒 Pesan via Email / WhatsApp</a>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">
+            Tersedia dalam versi cetak dan digital. Gratis ongkir untuk wilayah Baso-Agam dan sekitarnya.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Zadiarmi (Uni Emi) — Faradhiva-Home Baso-Agam</p>
+        <p style="margin-top: 0.5rem;">
+            📧 <a href="mailto:zadiarmi@gmail.com">zadiarmi@gmail.com</a> | 
+            <a href="#">Kebijakan Privasi</a> | 
+            <a href="#">Kontak</a>
+        </p>
+        <p style="margin-top: 1.5rem; font-style: italic; color: var(--accent-gold);">
+            "Masakan adalah doa yang dimasak dengan cinta, warisan yang tak pernah habis dimakan zaman."
+        </p>
+    </footer>
+
+</body>
+</html>

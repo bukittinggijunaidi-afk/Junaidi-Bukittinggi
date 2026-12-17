@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 6: Fenomena Hoaks & Tabayyun - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .warning-box {
+            background-color: #ffebee;
+            border-left: 5px solid #c62828;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 { margin-top: 0; color: #c62828; }
+
+        .case-box {
+            background-color: #fff3e0;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .case-box h4 { margin-top: 0; color: #b36b00; }
+
+        .tabayyun-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tabayyun-box h4 { margin-top: 0; color: #1976d2; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 2 | PERTEMUAN 6</p>
+            <h1>Studi Kasus: Fenomena Berita Hoaks dan Kebutuhan Verifikasi Informasi dalam Islam</h1>
+            <p>Konsep <em>Tabayyun</em>, Literasi Digital Islami, dan Bernalar Kritis di Era Disinformasi</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Di era digital saat ini, informasi mengalir deras bak air bah. Setiap detik, jutaan konten bermunculan di media sosial—mulai dari berita, opini, hingga video pendek. Namun, tidak semua informasi itu benar. Fenomena <strong>hoaks</strong> (berita bohong), <em>fake news</em>, <em>clickbait</em>, bahkan <em>deepfake</em> telah menjadi ancaman serius bagi kohesi sosial, keutuhan bangsa, dan bahkan keimanan seseorang.</p>
+                <p>Pertemuan ini menggunakan pendekatan <strong>Problem-Based Learning & Studi Kasus Digital</strong>. Anda akan diajak untuk memahami akar masalah disinformasi, menganalisis kasus nyata yang pernah terjadi di Indonesia, dan menginternalisasi konsep <strong><em>Tabayyun</em></strong> (verifikasi) dari Al-Qur'an sebagai solusi spiritual dan rasional.</p>
+                <p>Ingatlah, di era di mana <em>"setiap orang bisa menjadi wartawan"</em>, seorang muslim harus menjadi <strong>filter</strong>, bukan <strong>corong</strong>. Inilah relevansi Q.S. An-Nisa/4:59 yang mengajarkan kita untuk "mengembalikan" setiap informasi kepada sumber yang terpercaya.</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis tentang Tabayyun</h2>
+                
+                <h3>1. Q.S. Al-Hujurat/49:6 (Ayat Pokok tentang Tabayyun)</h3>
+                <div class="arabic-text">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ
+                </div>
+                <div class="translation">
+                    "Wahai orang-orang yang beriman! Jika seseorang <span class="highlight">fasik</span> datang kepadamu membawa suatu berita, maka <span class="highlight">verifikasilah (tabayyun)</span> kebenarannya, agar kamu tidak mencelakakan suatu kaum karena kebodohan (kecerobohan), yang akhirnya kamu menyesali perbuatanmu itu."
+                </div>
+
+                <h3>2. Q.S. An-Nisa/4:59 (Penguat: Rujukan Akhir Informasi)</h3>
+                <div class="arabic-text">
+                    ...فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ...
+                </div>
+                <div class="translation">
+                    "...Kemudian, jika kamu berbeda pendapat tentang sesuatu, maka <span class="highlight">kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (Sunnahnya)</span>..."
+                </div>
+
+                <h3>3. Hadis tentang Menjaga Lisan/Jari (Riwayat Bukhari & Muslim)</h3>
+                <div class="arabic-text">
+                    مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ
+                </div>
+                <div class="translation">
+                    "Barangsiapa beriman kepada Allah dan hari akhir, maka hendaklah ia <span class="highlight">berkata baik atau diam</span>." (HR. Bukhari & Muslim)
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Mengapa Hoaks Berbahaya secara Spiritual?</h4>
+                    <p>Menyebarkan hoaks bukan sekadar dosa sosial, tetapi juga <strong>dosa spiritual</strong>. Dalam Q.S. Al-Hujurat: 6, Allah menggunakan kata <em>"fasik"</em> (orang yang berbuat dosa) sebagai pembawa berita bohong. Artinya, menyebarkan informasi tanpa verifikasi menempatkan seseorang pada kategori <em>fasik</em>—sebuah label spiritual yang sangat berat. Di era digital, "lisan" kita adalah "jari-jari" kita di keyboard.</p>
+                </div>
+            </section>
+
+            <!-- ANALISIS HOAKS -->
+            <section id="analisis">
+                <h2>🧠 Analisis Fenomena Hoaks di Era Digital</h2>
+                <p>Hoaks (berita bohong) adalah informasi palsu yang sengaja dibuat untuk menipu, memprovokasi, atau menguntungkan pihak tertentu. Berikut adalah pemetaan jenis-jenis hoaks yang sering beredar di Indonesia:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Disinformasi</th>
+                            <th>Ciri-Ciri</th>
+                            <th>Contoh</th>
+                            <th>Dampak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fake News</strong></td>
+                            <td>Berita palsu dengan judul provokatif, sumber tidak jelas</td>
+                            <td>"Vaksin menyebabkan autis" (sudah dibantah WHO)</td>
+                            <td>Kerugian kesehatan, ketakutan publik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clickbait</strong></td>
+                            <td>Judul sensasional, isi tidak sesuai judul</td>
+                            <td>"Artis X Meninggal Dunia!" (padahal hanya sakit)</td>
+                            <td>Kekacauan emosional, fitnah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deepfake</strong></td>
+                            <td>Video/audio palsu hasil manipulasi AI</td>
+                            <td>Video tokoh publik mengucapkan hal palsu</td>
+                            <td>Fitnah berat, pencemaran nama baik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hoaks SARA</strong></td>
+                            <td>Memicu konflik suku, agama, ras, antargolongan</td>
+                            <td>Penghinaan terhadap simbol agama tertentu</td>
+                            <td>Perpecahan bangsa, konflik horizontal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scam/Penipuan</strong></td>
+                            <td>Menawarkan hadiah/reward palsu</td>
+                            <td>"Anda menang undian 1 miliar!"</td>
+                            <td>Kerugian finansial</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Konteks Palsu</strong></td>
+                            <td>Foto/video asli tapi keterangan salah</td>
+                            <td>Foto lama diberi caption peristiwa baru</td>
+                            <td>Kesalahpahaman publik</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="case-box">
+                    <h4>📋 Studi Kasus Nyata: Hoaks yang Pernah Viral di Indonesia</h4>
+                    <p><strong>Kasus 1: Hoaks "Suntik Vaksin Mengandung Chip 5G" (2020-2021)</strong><br>
+                    Berita palsu ini beredar luas di WhatsApp dan Facebook, menyebabkan banyak masyarakat menolak vaksinasi. Padahal, tidak ada chip dalam vaksin—ini murni rekayasa untuk menggagalkan program kesehatan nasional.</p>
+                    
+                    <p><strong>Kasus 2: Hoaks "Penistaan Agama" di Media Sosial (Berulang)</strong><br>
+                    Sering muncul konten yang mengedit ayat suci atau simbol agama dengan konteks yang salah, memicu kemarahan umat dan konflik horizontal. Ini adalah bentuk nyata dari <em>"tanaza'tum"</em> (perselisihan) yang disebutkan dalam Q.S. An-Nisa: 59.</p>
+
+                    <p><strong>Kasus 3: Deepfake Tokoh Publik (2024-2025)</strong><br>
+                    Dengan kemajuan AI, muncul video palsu tokoh politik atau ulama yang seolah-olah mengucapkan pernyataan kontroversial. Ini adalah tantangan baru yang memerlukan literasi digital tingkat tinggi.</p>
+
+                    <p><strong>Refleksi Islami:</strong> Semua kasus ini menunjukkan betapa pentingnya <em>tabayyun</em>. Seorang muslim yang memahami Q.S. Al-Hujurat: 6 tidak akan ikut menyebarkan konten-konten tersebut, bahkan akan meluruskannya jika mampu.</p>
+                </div>
+            </section>
+
+            <!-- KONSEP TABAYYUN -->
+            <section id="tabayyun">
+                <h2>🔍 Konsep <em>Tabayyun</em>: Solusi Qur'ani</h2>
+                <p><em>Tabayyun</em> secara bahasa berarti <strong>mencari kejelasan</strong> atau <strong>verifikasi</strong>. Dalam konteks informasi, tabayyun adalah proses memeriksa kebenaran suatu berita sebelum mempercayai atau menyebarkannya. Ini adalah <strong>perintah Allah</strong>, bukan sekadar anjuran.</p>
+
+                <div class="tabayyun-box">
+                    <h4>📜 7 Langkah Tabayyun Digital (Framework Verifikasi Islami)</h4>
+                    <p>Berikut adalah langkah-langkah praktis yang dapat Anda terapkan setiap kali menerima informasi mencurigakan:</p>
+                    <ol>
+                        <li><strong>🛑 STOP - Jangan Langsung Share!</strong><br>Tahan jari Anda. Bernafaslah. Ingatlah Q.S. Al-Hujurat: 6.</li>
+                        <li><strong>🔎 Cek Sumber (Source Checking)</strong><br>Siapa yang memposting? Apakah akun resmi? Apakah media tersebut kredibel?</li>
+                        <li><strong>📰 Cross-Check dengan Media Terpercaya</strong><br>Bandingkan dengan berita dari portal resmi (kompas.com, detik.com, cnnindonesia.com, atau situs resmi pemerintah).</li>
+                        <li><strong>🔍 Cek Fakta di Situs Verifikasi</strong><br>Gunakan <em>turnbackhoax.id</em>, <em>cekfakta.com</em>, atau <em>maelfana.com</em>.</li>
+                        <li><strong>📖 Rujuk pada Ahlinya (Ulil Amri)</strong><br>Untuk masalah agama, tanyakan pada ustadz/ulama terpercaya. Untuk masalah sains, tanyakan pada ahli di bidangnya.</li>
+                        <li><strong>🤔 Evaluasi Emosi Anda</strong><br>Hoaks sering dirancang untuk memancing emosi (marah, takut, senang berlebihan). Jika Anda merasa sangat emosional, itu tanda bahaya!</li>
+                        <li><strong>🤲 Doa & Istikharah Informasi</strong><br>Berdoalah agar Allah melindungi Anda dari kebenaran yang tersembunyi dan kebatilan yang menipu.</li>
+                    </ol>
+                </div>
+
+                <h3>Checklist Cepat Verifikasi Informasi (5 Detik)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pertanyaan Kunci</th>
+                            <th>Jawaban</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Apakah sumbernya jelas dan kredibel?</td>
+                            <td>✅ Ya / ❌ Tidak</td>
+                        </tr>
+                        <tr>
+                            <td>Apakah ada bukti/fakta yang mendukung?</td>
+                            <td>✅ Ya / ❌ Tidak</td>
+                        </tr>
+                        <tr>
+                            <td>Apakah judulnya provokatif/clickbait?</td>
+                            <td>✅ Ya (Waspada!) / ❌ Tidak</td>
+                        </tr>
+                        <tr>
+                            <td>Apakah informasi ini memicu emosi kuat?</td>
+                            <td>✅ Ya (Waspada!) / ❌ Tidak</td>
+                        </tr>
+                        <tr>
+                            <td>Apakah sudah dicek di situs fakta?</td>
+                            <td>✅ Ya / ❌ Belum</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Deep Learning: Kaitan dengan Profil Pelajar Pancasila</h4>
+                    <p>Konsep <em>tabayyun</em> adalah manifestasi nyata dari beberapa dimensi <strong>Profil Pelajar Pancasila</strong>:</p>
+                    <ul>
+                        <li><strong>Bernalar Kritis:</strong> Menganalisis informasi, mengevaluasi sumber, tidak menelan mentah-mentah.</li>
+                        <li><strong>Beriman, Bertakwa, Berakhlak Mulia:</strong> Menjaga lisan/jari dari dosa fitnah dan hoaks.</li>
+                        <li><strong>Bergotong Royong:</strong> Saling mengingatkan teman yang akan share konten belum terverifikasi.</li>
+                        <li><strong>Mandiri:</strong> Bertanggung jawab atas setiap informasi yang dibagikan.</li>
+                    </ul>
+                    <p>Dengan menerapkan tabayyun, Anda bukan hanya menjadi muslim yang taat, tetapi juga <strong>warga digital yang bertanggung jawab</strong>.</p>
+                </div>
+            </section>
+
+            <!-- IMPLEMENTASI -->
+            <section id="implementasi">
+                <h2>🌐 Implementasi: Menjadi Agen Anti-Hoaks</h2>
+                <p>Setelah memahami konsep tabayyun, langkah selanjutnya adalah <strong>aksi nyata</strong>. Berikut adalah beberapa program yang dapat Anda lakukan di lingkungan sekitar:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Deskripsi</th>
+                            <th>Target</th>
+                            <th>Dasar Nilai Islam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tabayyun Center Sekolah</strong></td>
+                            <td>Membentuk kelompok kecil yang bertugas memverifikasi informasi yang beredar di lingkungan sekolah</td>
+                            <td>Siswa & guru</td>
+                            <td>Q.S. Al-Hujurat: 6</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kampanye "Saring Sebelum Sharing"</strong></td>
+                            <td>Membuat poster, video pendek, atau konten media sosial tentang pentingnya verifikasi</td>
+                            <td>Komunitas digital</td>
+                            <td>Hadis: "Berkata baik atau diam"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Literasi Digital Islami</strong></td>
+                            <td>Mengadakan workshop untuk orang tua/senior tentang cara mengenali hoaks</td>
+                            <td>Orang tua & masyarakat</td>
+                            <td>Amar ma'ruf nahi munkar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Konten Positif</strong></td>
+                            <td>Membuat konten edukatif Islami yang menyeimbangi konten negatif di media sosial</td>
+                            <td>Publik digital</td>
+                            <td>Q.S. An-Nahl: 64 (menjadi rahmat)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peer Teaching Tajwid & Tafsir</strong></td>
+                            <td>Mengajarkan teman cara membaca Al-Qur'an dengan benar + memahami konteks ayat</td>
+                            <td>Teman sebaya</td>
+                            <td>Ta'awun (tolong-menolong)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="case-box">
+                    <h4>🎯 Contoh Aksi Nyata: Kampanye "Saring Sebelum Sharing"</h4>
+                    <p><strong>Nama Aksi:</strong> "Saring Sebelum Sharing - Jari-Jari Mu, Amanah Mu"</p>
+                    <p><strong>Dasar Dalil:</strong> Q.S. Al-Hujurat: 6 & Hadis "Berkata baik atau diam"</p>
+                    <p><strong>Tujuan:</strong> Mengurangi penyebaran hoaks di grup WhatsApp keluarga & teman sebaya sebesar 50% dalam 1 bulan</p>
+                    <p><strong>Langkah-Langkah:</strong></p>
+                    <ol>
+                        <li>Membuat poster digital "7 Langkah Tabayyun"</li>
+                        <li>Membagikan di status WhatsApp & Instagram</li>
+                        <li>Mengadakan tantangan 7 hari "No Hoaks"</li>
+                        <li>Melaporkan konten hoaks ke platform terkait</li>
+                        <li>Mengedukasi minimal 3 orang terdekat tentang tabayyun</li>
+                    </ol>
+                    <p><strong>Indikator Keberhasilan:</strong> Minimal 20 orang mengikuti tantangan, dan ada penurunan konten mencurigakan di grup yang Anda pantau.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Tafsir Al-Misbah: Pesan, Kesan, dan Keserasian Al-Qur'an (Vol. 13)</em>. Jakarta: Lentera Hati.</li>
+                    <li>Majelis Tabligh PP Muhammadiyah. (2022). <em>Panduan Literasi Digital Islami</em>. Yogyakarta: PP Muhammadiyah.</li>
+                    <li>Kominfo RI. (2024). <em>Laporan Penanganan Hoaks dan Disinformasi di Indonesia</em>. Jakarta: Kementerian Kominfo.</li>
+                    <li>TurnBackHoax.id. (2024). <em>Database Hoaks dan Verifikasi Fakta</em>. Diakses dari turnbackhoax.id.</li>
+                    <li>Ward, C. (2021). <em>The Psychology of Fake News: Understanding and Combating Misinformation</em>. London: Routledge.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 6</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang fenomena hoaks dan konsep tabayyun. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 6 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="platform">Platform Media Sosial yang Paling Sering Anda Gunakan *</label>
+                        <input type="text" id="platform" name="Platform_Medsos" required placeholder="Contoh: WhatsApp, Instagram, TikTok">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Ayat Al-Qur'an yang menjadi dasar utama perintah tabayyun (verifikasi informasi) adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Q.S. An-Nisa: 59</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Q.S. Al-Hujurat: 6</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Q.S. An-Nahl: 64</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Q.S. Ar-Rum: 41</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Dalam Q.S. Al-Hujurat: 6, Allah menggunakan kata <em>"fasik"</em> untuk menggambarkan...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Orang yang membawa berita tanpa verifikasi</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Orang yang memverifikasi berita</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Orang yang menerima berita</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Orang yang menyebarkan kebenaran</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Video palsu hasil manipulasi AI yang menampilkan tokoh publik mengucapkan pernyataan palsu disebut...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Clickbait</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Deepfake</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Scam</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Fake news</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Langkah pertama dalam framework "7 Langkah Tabayyun Digital" adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Langsung membagikan ke grup keluarga</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. STOP - Jangan langsung share, tahan jari Anda</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Mencetak dan menempel di mading</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Mengabaikan informasi tersebut</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Hadis "Barangsiapa beriman kepada Allah dan hari akhir, maka hendaklah ia..." mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Berkata baik atau diam</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Menyebarkan semua informasi</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Menghindari media sosial</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Hanya membaca berita politik</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan konsep <em>tabayyun</em> berdasarkan Q.S. Al-Hujurat: 6! Mengapa Allah menyebut orang yang menyebarkan berita tanpa verifikasi sebagai "fasik"? Apa implikasi spiritualnya bagi seorang muslim di era digital? *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Tuliskan 1 (satu) contoh hoaks yang pernah Anda temui di media sosial atau grup WhatsApp! Analisis: (a) jenis hoaks apa itu, (b) apa dampaknya, (c) bagaimana seharusnya Anda merespons berdasarkan konsep tabayyun! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Rancanglah sebuah program aksi nyata anti-hoaks yang dapat Anda lakukan di sekolah atau lingkungan rumah dalam 1 bulan ke depan! Gunakan format: Nama Program, Dasar Dalil, Tujuan, Langkah-Langkah (minimal 3), dan Indikator Keberhasilan! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="5.html" class="btn-nav">← Pertemuan 5: Aksi Pelestarian Alam</a>
+                <a href="7.html" class="btn-nav">Pertemuan 7: Dampak Media Sosial →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

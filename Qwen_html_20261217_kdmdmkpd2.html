@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UJIAN TENGAH SEMESTER (UTS) - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+            --uts-color: #c62828;
+            --uts-light: #ffebee;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--uts-color), #8e0000);
+            color: white;
+        }
+        .chapter-header h1 { color: white; font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; font-style: italic; opacity: 0.95; }
+        .uts-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .warning-box {
+            background-color: var(--uts-light);
+            border-left: 5px solid var(--uts-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 { margin-top: 0; color: var(--uts-color); }
+
+        .scope-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .scope-box h4 { margin-top: 0; color: #1976d2; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 3rem;
+            border: 2px solid var(--uts-color);
+        }
+        .test-section h2 { text-align: center; border: none; color: var(--uts-color); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--uts-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #8e0000; }
+
+        .section-divider {
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+            position: relative;
+        }
+        .section-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--uts-color);
+            z-index: 0;
+        }
+        .section-divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+            color: var(--uts-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+            .chapter-header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <span class="uts-badge">📝 UJIAN RESMI</span>
+            <h1>UJIAN TENGAH SEMESTER (UTS)</h1>
+            <p>Pendidikan Agama Islam dan Budi Pekerti — Kelas VII</p>
+            <p style="font-size: 0.95rem; margin-top: 1rem;">Materi: Pertemuan 1 s.d. 7 | Waktu: 90 Menit | Sifat: Tutup Buku</p>
+        </header>
+
+        <main>
+            <!-- PENGANTAR UTS -->
+            <section id="pengantar">
+                <h2>📋 Pengantar Ujian Tengah Semester</h2>
+                <p>Assalamu'alaikum Warahmatullahi Wabarakatuh,</p>
+                <p>Alhamdulillah, kita telah menyelesaikan 7 pertemuan pertama yang penuh makna. Ujian Tengah Semester (UTS) ini merupakan <strong>evaluasi komprehensif</strong> untuk mengukur sejauh mana Anda telah memahami, menghayati, dan menginternalisasi nilai-nilai Al-Qur'an dan Hadis sebagai pedoman hidup.</p>
+                <p>UTS ini tidak hanya menguji <em>pengetahuan</em> (kognitif), tetapi juga <em>sikap</em> (afektif) dan <em>keterampilan refleksi</em> (metakognitif). Kerjakan dengan jujur, teliti, dan penuh kesadaran bahwa setiap jawaban adalah bentuk pertanggungjawaban Anda sebagai pelajar yang beriman.</p>
+
+                <div class="warning-box">
+                    <h4>⚠️ Petunjuk Pengerjaan</h4>
+                    <ol>
+                        <li>Berdoalah sebelum memulai ujian.</li>
+                        <li>Baca setiap soal dengan teliti sebelum menjawab.</li>
+                        <li>Kerjakan soal pilihan ganda terlebih dahulu, lalu essay.</li>
+                        <li>Gunakan bahasa sendiri dalam menjawab essay — hindari copy-paste.</li>
+                        <li>Jawaban essay harus disertai <strong>dalil</strong> dan <strong>contoh konkret</strong>.</li>
+                        <li>Waktu pengerjaan: <strong>90 menit</strong>.</li>
+                        <li>Kejujuran adalah bagian dari iman. Menyontek = mengkhianati diri sendiri.</li>
+                    </ol>
+                </div>
+
+                <div class="scope-box">
+                    <h4>📚 Cakupan Materi UTS (Pertemuan 1-7)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pertemuan</th>
+                                <th>Topik Utama</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Hukum Alif Lam Syamsiyah & Qamariyah</td></tr>
+                            <tr><td>2</td><td>Menghafal Ayat dengan Teknik The Power of Two</td></tr>
+                            <tr><td>3</td><td>Kandungan Q.S. An-Nisa/4:59 & An-Nahl/16:64</td></tr>
+                            <tr><td>4</td><td>Aplikasi Nilai Ketaatan (Project-Based Learning)</td></tr>
+                            <tr><td>5</td><td>Aksi Nyata Pelestarian Alam (Khalifah fil Ardh)</td></tr>
+                            <tr><td>6</td><td>Fenomena Hoaks & Konsep Tabayyun</td></tr>
+                            <tr><td>7</td><td>Dampak Media Sosial & Etika Digital Islami</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DALIL PENGUAT -->
+            <section id="dalil">
+                <h2>🕌 Dalil Penguat: Niat dan Kejujuran dalam Menuntut Ilmu</h2>
+                
+                <div class="arabic-text">
+                    يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ
+                </div>
+                <div class="translation">
+                    "...Allah akan meninggikan orang-orang yang <span class="highlight">beriman</span> di antaramu dan orang-orang yang <span class="highlight">diberi ilmu</span> beberapa derajat..." (Q.S. Al-Mujadilah/58:11)
+                </div>
+
+                <div class="arabic-text">
+                    إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى
+                </div>
+                <div class="translation">
+                    "Sesungguhnya amal itu tergantung pada <span class="highlight">niat</span>, dan setiap orang akan mendapatkan apa yang ia niatkan." (HR. Bukhari & Muslim)
+                </div>
+            </section>
+
+            <!-- FORM UTS -->
+            <section id="uts" class="test-section">
+                <h2>📝 LEMBAR JAWABAN UTS</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    <strong>Total Skor: 200 poin</strong><br>
+                    Bagian A (PG): 10 soal × 5 poin = 50 poin<br>
+                    Bagian B (Essay Singkat): 5 soal × 10 poin = 50 poin<br>
+                    Bagian C (Analisis Studi Kasus): 2 soal × 25 poin = 50 poin<br>
+                    Bagian D (Refleksi & Proyek): 2 soal × 25 poin = 50 poin
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="utsForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="📝 HASIL UTS - BUAT BUKU ANDA (Pertemuan 1-7)">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <!-- DATA PESERTA -->
+                    <h3>📝 Data Peserta Ujian</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Sesuai daftar kelas">
+                        </div>
+                        <div class="form-group">
+                            <label for="nis">Nomor Induk Siswa (NIS) *</label>
+                            <input type="text" id="nis" name="NIS" required placeholder="Nomor induk siswa">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="kelas">Kelas *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sekolah">Asal Sekolah *</label>
+                            <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Ujian *</label>
+                        <input type="date" id="tanggal" name="Tanggal_Ujian" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji">Pernyataan Kejujuran *</label>
+                        <select id="janji" name="Pernyataan_Kejujuran" required>
+                            <option value="">Pilih salah satu</option>
+                            <option value="Saya berjanji mengerjakan dengan jujur">Saya berjanji mengerjakan dengan jujur</option>
+                        </select>
+                    </div>
+
+                    <!-- BAGIAN A: PILIHAN GANDA -->
+                    <div class="section-divider"><span>BAGIAN A: PILIHAN GANDA (50 POIN)</span></div>
+                    <p style="text-align: center; color: #666;"><em>Pilih satu jawaban yang paling tepat. Setiap soal bernilai 5 poin.</em></p>
+
+                    <div class="question-block">
+                        <p>1. [Pertemuan 1] Hukum bacaan Alif Lam yang terjadi ketika huruf Lam (ل) bertemu dengan huruf Syin (ش) seperti pada kata الشَّيْءِ adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A1" value="A" required> A. Alif Lam Qamariyah</label>
+                            <label><input type="radio" name="A1" value="B"> B. Alif Lam Syamsiyah</label>
+                            <label><input type="radio" name="A1" value="C"> C. Mad 'Aridh Lissukun</label>
+                            <label><input type="radio" name="A1" value="D"> D. Ikhfa Syafawi</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. [Pertemuan 2] Teknik menghafal Al-Qur'an yang menekankan kolaborasi dua siswa saling mengoreksi disebut...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A2" value="A" required> A. Tutor Sebaya</label>
+                            <label><input type="radio" name="A2" value="B"> B. The Power of Two</label>
+                            <label><input type="radio" name="A2" value="C"> C. Inquiry Learning</label>
+                            <label><input type="radio" name="A2" value="D"> D. Problem-Based Learning</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. [Pertemuan 3] Berdasarkan Q.S. An-Nisa/4:59, jika terjadi perbedaan pendapat (tanaza'tum), maka solusinya adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A3" value="A" required> A. Mengikuti pendapat yang paling populer</label>
+                            <label><input type="radio" name="A3" value="B"> B. Mengembalikan kepada Allah (Al-Qur'an) dan Rasul (Hadis)</label>
+                            <label><input type="radio" name="A3" value="C"> C. Membiarkan perbedaan tanpa solusi</label>
+                            <label><input type="radio" name="A3" value="D"> D. Mengikuti pendapat mayoritas</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. [Pertemuan 3] Dalam Q.S. An-Nahl/16:64, Al-Qur'an diturunkan sebagai "Hudan wa Rahmah". Arti "Rahmah" adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A4" value="A" required> A. Peringatan</label>
+                            <label><input type="radio" name="A4" value="B"> B. Azab</label>
+                            <label><input type="radio" name="A4" value="C"> C. Rahmat/Kasih Sayang</label>
+                            <label><input type="radio" name="A4" value="D"> D. Hukum</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. [Pertemuan 4] Kerangka perumusan program yang efektif dan terukur dikenal dengan akronim...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A5" value="A" required> A. SWOT</label>
+                            <label><input type="radio" name="A5" value="B"> B. SMART</label>
+                            <label><input type="radio" name="A5" value="C"> C. PjBL</label>
+                            <label><input type="radio" name="A5" value="D"> D. ARCS</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>6. [Pertemuan 5] Berdasarkan Q.S. Ar-Rum/30:41, kerusakan di darat dan laut terjadi disebabkan oleh...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A6" value="A" required> A. Bencana alam</label>
+                            <label><input type="radio" name="A6" value="B"> B. Perbuatan tangan manusia</label>
+                            <label><input type="radio" name="A6" value="C"> C. Kehendak Allah semata</label>
+                            <label><input type="radio" name="A6" value="D"> D. Faktor musim</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>7. [Pertemuan 5] Konsep manusia sebagai pengelola/pemimpin di muka bumi disebut...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A7" value="A" required> A. Ulil Amri</label>
+                            <label><input type="radio" name="A7" value="B"> B. Khalifah fil Ardh</label>
+                            <label><input type="radio" name="A7" value="C"> C. Fasik</label>
+                            <label><input type="radio" name="A7" value="D"> D. Tabayyun</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>8. [Pertemuan 6] Ayat Al-Qur'an yang menjadi dasar utama perintah tabayyun (verifikasi informasi) adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A8" value="A" required> A. Q.S. Al-Hujurat/49:6</label>
+                            <label><input type="radio" name="A8" value="B"> B. Q.S. An-Nisa/4:59</label>
+                            <label><input type="radio" name="A8" value="C"> C. Q.S. An-Nahl/16:64</label>
+                            <label><input type="radio" name="A8" value="D"> D. Q.S. Al-Baqarah/2:185</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>9. [Pertemuan 7] Kaidah fikih yang menyatakan "menolak kerusakan didahulukan daripada mengambil manfaat" adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A9" value="A" required> A. Al-umuru bi maqashidiha</label>
+                            <label><input type="radio" name="A9" value="B"> B. Darul mafasid muqaddamun 'ala jalbil mashalih</label>
+                            <label><input type="radio" name="A9" value="C"> C. Al-yaqinu la yuzalu bisy syak</label>
+                            <label><input type="radio" name="A9" value="D"> D. Al-masyaqqatu tajlibut taisir</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>10. [Pertemuan 7] Salah satu dampak negatif media sosial yang berkaitan dengan kesehatan mental adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="A10" value="A" required> A. FOMO dan perbandingan sosial</label>
+                            <label><input type="radio" name="A10" value="B"> B. Meningkatkan kreativitas</label>
+                            <label><input type="radio" name="A10" value="C"> C. Memperluas wawasan</label>
+                            <label><input type="radio" name="A10" value="D"> D. Memudahkan silaturahmi</label>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN B: ESSAY SINGKAT -->
+                    <div class="section-divider"><span>BAGIAN B: ESSAY SINGKAT (50 POIN)</span></div>
+                    <p style="text-align: center; color: #666;"><em>Jawablah dengan singkat, jelas, dan sertakan dalil/contoh konkret. Setiap soal bernilai 10 poin.</em></p>
+
+                    <div class="question-block">
+                        <label for="B1">11. [Pertemuan 1-2] Tuliskan Q.S. An-Nahl/16:64 dalam tulisan Arab (minimal 1 ayat penuh), kemudian jelaskan 2 (dua) contoh hukum bacaan Alif Lam Syamsiyah dan 2 (dua) contoh Alif Lam Qamariyah yang terdapat dalam ayat tersebut! *</label>
+                        <textarea id="B1" name="B1_Essay" required placeholder="Tulis jawaban Arab dan penjelasan Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="B2">12. [Pertemuan 3] Jelaskan makna "Ulil Amri" dalam Q.S. An-Nisa/4:59! Berikan 3 (tiga) contoh konkret Ulil Amri dalam kehidupan seorang pelajar dan bagaimana cara mentaatinya! *</label>
+                        <textarea id="B2" name="B2_Essay" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="B3">13. [Pertemuan 4-5] Rumuskan 1 (satu) program nyata berbasis nilai Islam dengan kerangka SMART (Specific, Measurable, Achievable, Relevant, Time-bound) yang berkaitan dengan pelestarian alam di sekolah Anda! Sertakan dasar dalilnya! *</label>
+                        <textarea id="B3" name="B3_Essay" required placeholder="Tulis program SMART Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="B4">14. [Pertemuan 6] Jelaskan 7 (tujuh) langkah tabayyun digital yang telah dipelajari! Berikan contoh penerapan salah satu langkah tersebut dalam kehidupan Anda sehari-hari! *</label>
+                        <textarea id="B4" name="B4_Essay" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="B5">15. [Pertemuan 7] Tuliskan 5 (lima) dari 10 Etika Digital Islami untuk pelajar, lengkap dengan dasar dalil Al-Qur'an/Hadis dan contoh implementasinya dalam kehidupan sehari-hari! *</label>
+                        <textarea id="B5" name="B5_Essay" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <!-- BAGIAN C: ANALISIS STUDI KASUS -->
+                    <div class="section-divider"><span>BAGIAN C: ANALISIS STUDI KASUS (50 POIN)</span></div>
+                    <p style="text-align: center; color: #666;"><em>Baca studi kasus dengan saksama, kemudian analisis berdasarkan nilai-nilai Islam yang telah dipelajari. Setiap soal bernilai 25 poin.</em></p>
+
+                    <div class="question-block">
+                        <p><strong>📋 STUDI KASUS 1: "Viral Tanpa Verifikasi"</strong></p>
+                        <p style="font-weight: normal; background: #fff8e1; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            Di sebuah grup WhatsApp keluarga, Bibi Rina membagikan pesan berantai yang menyatakan: <em>"Makan mie instan yang dipanaskan dalam microwave dapat menyebabkan kanker! Share ke 10 orang agar selamat!"</em> Pesan tersebut langsung dibagikan oleh beberapa anggota keluarga ke grup lain tanpa dicek kebenarannya. Anda, sebagai seorang pelajar yang telah mempelajari Q.S. Al-Hujurat: 6 dan konsep tabayyun, melihat pesan tersebut beredar di grup Anda.
+                        </p>
+                        <label for="C1">Pertanyaan Analisis:<br>
+                        a) Identifikasi jenis disinformasi apa yang terjadi dalam kasus tersebut!<br>
+                        b) Analisis dampak yang mungkin timbul jika pesan tersebut terus disebarluaskan!<br>
+                        c) Berdasarkan Q.S. Al-Hujurat: 6 dan konsep tabayyun, tuliskan langkah-langkah konkret yang akan Anda lakukan untuk merespons kasus tersebut!<br>
+                        d) Bagaimana Anda akan mengedukasi Bibi Rina dan anggota keluarga lainnya dengan cara yang santun (sesuai akhlak Islami)? *</label>
+                        <textarea id="C1" name="C1_Analisis" required placeholder="Tulis analisis lengkap Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p><strong>📋 STUDI KASUS 2: "Dilema Digital Muslim"</strong></p>
+                        <p style="font-weight: normal; background: #fff8e1; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            Ahmad (14 tahun) adalah seorang pelajar yang aktif di TikTok. Ia memiliki bakat membuat konten edukatif Islami. Namun, belakangan ini ia mendapat tawaran dari sebuah brand untuk membuat konten promosi produk yang ternyata mengandung unsur yang tidak sesuai syariat (misalnya promosi minuman keras atau judi online). Tawaran tersebut menjanjikan uang saku yang besar, yang sangat ia butuhkan untuk membantu orang tuanya. Di sisi lain, ia ingat Q.S. Al-Qasas: 77 tentang keseimbangan dunia-akhirat dan Q.S. Al-Isra: 36 tentang pertanggungjawaban.
+                        </p>
+                        <label for="C2">Pertanyaan Analisis:<br>
+                        a) Identifikasi konflik yang dihadapi Ahmad berdasarkan nilai-nilai Islam yang telah dipelajari!<br>
+                        b) Analisis pilihan yang tersedia bagi Ahmad dan konsekuensi masing-masing pilihan (dunia & akhirat)!<br>
+                        c) Berdasarkan konsep maslahat-mudharat, berikan rekomendasi keputusan terbaik yang harus diambil Ahmad!<br>
+                        d) Rumuskan 2 (dua) alternatif solusi halal yang dapat membantu Ahmad memenuhi kebutuhan finansialnya tanpa melanggar syariat! *</label>
+                        <textarea id="C2" name="C2_Analisis" required placeholder="Tulis analisis lengkap Anda di sini..."></textarea>
+                    </div>
+
+                    <!-- BAGIAN D: REFLEKSI & PROYEK -->
+                    <div class="section-divider"><span>BAGIAN D: REFLEKSI DIRI & RANCANGAN PROYEK (50 POIN)</span></div>
+                    <p style="text-align: center; color: #666;"><em>Bagian ini mengukur kemampuan metakognitif dan kreativitas Anda. Setiap soal bernilai 25 poin.</em></p>
+
+                    <div class="question-block">
+                        <label for="D1">18. [Refleksi Metakognitif] Setelah mempelajari 7 pertemuan (dari hukum tajwid, menghafal ayat, memahami kandungan, aplikasi nilai, pelestarian alam, tabayyun, hingga etika digital), lakukan refleksi mendalam dengan menjawab pertanyaan berikut:<br><br>
+                        a) Nilai apa yang paling berkesan dan mengubah cara pandang Anda?<br>
+                        b) Bagaimana pemahaman Anda tentang Al-Qur'an dan Hadis sebagai pedoman hidup berubah setelah mengikuti 7 pertemuan ini?<br>
+                        c) Sebutkan 3 (tiga) perubahan konkret yang telah Anda terapkan dalam kehidupan sehari-hari berdasarkan materi yang dipelajari!<br>
+                        d) Apa tantangan terbesar yang Anda hadapi dalam mengimplementasikan nilai-nilai tersebut, dan bagaimana Anda mengatasinya?<br>
+                        e) Tuliskan komitmen Anda untuk semester berikutnya! *</label>
+                        <textarea id="D1" name="D1_Refleksi" required placeholder="Tulis refleksi mendalam Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="D2">19. [Rancangan Proyek P5] Rancanglah sebuah <strong>Projek Penguatan Profil Pelajar Pancasila (P5)</strong> yang mengintegrasikan nilai-nilai Al-Qur'an dan Hadis dengan tantangan era digital dan pelestarian alam. Gunakan format berikut:<br><br>
+                        <strong>📌 Tema Proyek:</strong> [Pilih: Gaya Hidup Berkelanjutan / Kearifan Lokal / Bangunlah Jiwa dan Raganya / Rekayasa dan Teknologi]<br>
+                        <strong>📌 Topik Proyek:</strong> [Judul yang menarik]<br>
+                        <strong>📌 Dasar Dalil:</strong> [Minimal 2 ayat/hadis]<br>
+                        <strong>📌 Tujuan:</strong> [Apa yang ingin dicapai?]<br>
+                        <strong>📌 Dimensi Profil Pelajar Pancasila yang Dikembangkan:</strong> [Minimal 3 dimensi]<br>
+                        <strong>📌 Langkah-Langkah Pelaksanaan:</strong> [Minimal 5 langkah]<br>
+                        <strong>📌 Produk/Karya yang Dihasilkan:</strong> [Infografis/Video/Kampanye/Aplikasi/dll]<br>
+                        <strong>📌 Timeline:</strong> [Jadwal pelaksanaan]<br>
+                        <strong>📌 Indikator Keberhasilan:</strong> [Cara mengukur dampak] *</label>
+                        <textarea id="D2" name="D2_ProyekP5" required placeholder="Tulis rancangan proyek P5 Anda di sini..." style="min-height: 200px;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM JAWABAN UTS</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyatakan bahwa jawaban ini adalah hasil pekerjaan sendiri secara jujur.<br>
+                        Jawaban akan dikirim ke email pengajar melalui FormSubmit.co dalam format tabel yang rapi.
+                    </p>
+                </form>
+            </section>
+
+            <!-- DOA PENUTUP -->
+            <section id="doa">
+                <h2>🤲 Doa Penutup Ujian</h2>
+                <div class="arabic-text">
+                    رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا
+                </div>
+                <div class="translation">
+                    "Ya Tuhanku, tambahkanlah ilmu kepadaku, dan anugerahkanlah kepadaku pemahaman."
+                </div>
+                <p style="text-align: center; margin-top: 2rem; font-style: italic; color: #666;">
+                    "Barangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga." (HR. Muslim)
+                </p>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="7.html" class="btn-nav">← Pertemuan 7: Media Sosial</a>
+                <a href="9.html" class="btn-nav">Pertemuan 9: Ilmuwan Muslim →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            const janji = document.getElementById('janji').value;
+            
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            
+            if(jamni !== "Saya berjanji mengerjakan dengan jujur") {
+                alert("Anda harus menyatakan janji kejujuran sebelum mengirim jawaban!");
+                return false;
+            }
+            
+            return confirm("⚠️ PERHATIAN!\n\nAnda akan mengirimkan jawaban UTS.\nPastikan semua soal telah dijawab dengan jujur dan lengkap.\n\nApakah Anda yakin ingin mengirimkan jawaban ini?");
+        }
+    </script>
+</body>
+</html>

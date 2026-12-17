@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 4: Aplikasi Nilai Ketaatan dalam Kehidupan - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .project-box {
+            background-color: #fff3e0;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .project-box h4 { margin-top: 0; color: #b36b00; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 2 | PERTEMUAN 4</p>
+            <h1>Mengaplikasikan Nilai Ketaatan kepada Allah dan Rasul dalam Kehidupan</h1>
+            <p>Project-Based Learning: Merumuskan Program Nyata Berbasis Al-Qur'an dan Sunnah</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Pada pertemuan sebelumnya, kita telah mempelajari cara membaca, menghafal, dan memahami kandungan ayat-ayat pilihan. Kini saatnya untuk melangkah lebih jauh: <strong>mengaplikasikan</strong> nilai-nilai tersebut dalam kehidupan nyata.</p>
+                <p>Pertemuan ini menggunakan pendekatan <strong>Project-Based Learning (PjBL)</strong>, di mana Anda akan diajak untuk merumuskan sebuah <em>program nyata</em> yang dapat diterapkan di lingkungan sekitar (sekolah, rumah, atau masyarakat). Program ini harus berbasis pada nilai-nilai Al-Qur'an dan Sunnah sebagai pedoman hidup, khususnya yang telah dipelajari dari Q.S. An-Nisa/4:59 dan Q.S. An-Nahl/16:64.</p>
+                <p>Melalui pendekatan ini, pembelajaran tidak hanya berhenti di tataran kognitif (pengetahuan), tetapi juga menyentuh ranah <strong>afektif</strong> (sikap) dan <strong>psikomotorik</strong> (keterampilan/aksi nyata).</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis Pendukung</h2>
+                
+                <h3>1. Q.S. An-Nisa/4:59 (Ketaatan dan Penyelesaian Konflik)</h3>
+                <div class="arabic-text">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ ۖ فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا
+                </div>
+                <div class="translation">
+                    "Wahai orang-orang yang beriman! Taatilah Allah dan taatilah Rasul (Muhammad), dan Ulil Amri di antara kamu. Kemudian, jika kamu berbeda pendapat tentang sesuatu, maka kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (Sunnahnya), jika kamu beriman kepada Allah dan hari kemudian. Yang demikian itu, lebih utama dan lebih baik akibatnya."
+                </div>
+
+                <h3>2. Q.S. An-Nahl/16:64 (Al-Qur'an sebagai Petunjuk dan Rahmat)</h3>
+                <div class="arabic-text">
+                    وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ ۙ وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ
+                </div>
+                <div class="translation">
+                    "Dan Kami tidak menurunkan kepadamu Kitab (Al-Qur'an) ini, melainkan agar kamu dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan menjadi petunjuk dan rahmat bagi kaum yang beriman."
+                </div>
+
+                <h3>3. Hadis tentang Amal Nyata (Riwayat Bukhari & Muslim)</h3>
+                <div class="arabic-text">
+                    خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ
+                </div>
+                <div class="translation">
+                    "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya." (HR. Ahmad, ath-Thabrani, ad-Daruquthni)
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Mengapa Harus Ada Aplikasi Nyata?</h4>
+                    <p>Ilmu tanpa amal bagaikan pohon tanpa buah. Al-Qur'an dan Sunnah tidak diturunkan hanya untuk dibaca atau dihafal, melainkan untuk <strong>diamalkan</strong> dalam kehidupan sehari-hari. Pertemuan ini mengajak Anda untuk menjadi <em>agen perubahan</em> yang membawa rahmat bagi lingkungan sekitar melalui program-program yang inspiratif dan berdampak.</p>
+                </div>
+            </section>
+
+            <!-- ANALISIS NILAI -->
+            <section id="analisis">
+                <h2>🧠 Analisis Nilai Ketaatan dalam Kehidupan Modern</h2>
+                <p>Ketaatan kepada Allah dan Rasul bukan sekadar ritual ibadah mahdhah (khusus), melainkan mencakup seluruh aspek kehidupan. Berikut adalah pemetaan nilai ketaatan dalam berbagai dimensi kehidupan remaja:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensi Kehidupan</th>
+                            <th>Bentuk Ketaatan</th>
+                            <th>Contoh Konkret</th>
+                            <th>Nilai Profil Pelajar Pancasila</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ibadah Mahdhah</strong></td>
+                            <td>Melaksanakan ibadah wajib dan sunnah</td>
+                            <td>Shalat tepat waktu, puasa Senin-Kamis, membaca Al-Qur'an harian</td>
+                            <td>Beriman, Bertakwa, Berakhlak Mulia</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Akhlak Pribadi</strong></td>
+                            <td>Menjaga kejujuran, amanah, dan disiplin</td>
+                            <td>Tidak menyontek, menepati janji, datang tepat waktu</td>
+                            <td>Berakhlak Mulia, Mandiri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Akhlak Sosial</strong></td>
+                            <td>Berbakti kepada orang tua, guru, dan sesama</td>
+                            <td>Membantu orang tua, menghormati guru, menolong teman</td>
+                            <td>Bergotong Royong, Berkebinekaan Global</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Literasi Digital</strong></td>
+                            <td>Bijak bermedia sosial, menyebarkan kebaikan</td>
+                            <td>Tidak menyebarkan hoaks, membuat konten Islami, tabayyun</td>
+                            <td>Bernalar Kritis, Kreatif</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pelestarian Alam</strong></td>
+                            <td>Menjaga kebersihan dan kelestarian lingkungan</td>
+                            <td>Gerakan go-green, hemat air/listrik, menanam pohon</td>
+                            <td>Berakhlak Mulia (kepada alam)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="project-box">
+                    <h4>🎯 Tantangan Era Digital: Hoaks dan Ujaran Kebencian</h4>
+                    <p>Di era media sosial, salah satu bentuk ketaatan yang paling relevan adalah <strong>literasi digital yang Islami</strong>. Q.S. An-Nisa: 59 mengajarkan kita untuk "mengembalikan" setiap informasi kepada sumber yang terpercaya (Allah dan Rasul), yang dalam konteks modern berarti melakukan <em>tabayyun</em> (verifikasi) sebelum menyebarkan informasi.</p>
+                    <p><strong>Program yang dapat Anda rancang:</strong> Kampanye anti-hoaks di sekolah, pembuatan konten edukatif Islami di media sosial, atau kelompok diskusi literasi digital.</p>
+                </div>
+            </section>
+
+            <!-- MODEL PjBL -->
+            <section id="pjbl">
+                <h2>🚀 Model Project-Based Learning (PjBL)</h2>
+                <p><em>Project-Based Learning</em> adalah model pembelajaran yang mengajak siswa untuk terlibat dalam proyek nyata yang memiliki dampak sosial. Berikut adalah sintaks (langkah-langkah) PjBL yang akan kita terapkan:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tahap</th>
+                            <th>Aktivitas</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Penentuan Pertanyaan Mendasar</strong></td>
+                            <td>Identifikasi masalah di lingkungan sekitar yang membutuhkan solusi berbasis nilai Islam</td>
+                            <td>Daftar masalah yang akan dipecahkan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Mendesain Perencanaan Proyek</strong></td>
+                            <td>Merumuskan program, target, timeline, dan sumber daya yang dibutuhkan</td>
+                            <td>Proposal program sederhana</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Menyusun Jadwal</strong></td>
+                            <td>Membuat timeline pelaksanaan program</td>
+                            <td>Gantt chart atau jadwal kegiatan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Memonitor Keaktifan dan Perkembangan</strong></td>
+                            <td>Melaksanakan program dan memantau progres</td>
+                            <td>Dokumentasi kegiatan (foto, video, catatan)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Menguji Hasil</strong></td>
+                            <td>Evaluasi dampak program dan refleksi</td>
+                            <td>Laporan evaluasi dan testimoni</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Mengevaluasi Pengalaman</strong></td>
+                            <td>Presentasi hasil dan berbagi pengalaman</td>
+                            <td>Infografis atau video presentasi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Contoh Program yang Dapat Dirancang</h4>
+                    <ul>
+                        <li><strong>Program "Go-Green Islami":</strong> Gerakan penghijauan sekolah berbasis nilai Q.S. An-Nahl: 64 (Al-Qur'an sebagai rahmat bagi alam)</li>
+                        <li><strong>Program "Tabayyun Center":</strong> Kelompok verifikasi informasi hoaks di sekolah, berbasis Q.S. An-Nisa: 59</li>
+                        <li><strong>Program "One Day One Ayah":</strong> Kampanye menghafal dan mengamalkan satu ayat per hari di media sosial</li>
+                        <li><strong>Program "Sedekah Subuh Digital":</strong> Gerakan sedekah rutin melalui platform digital untuk membantu teman yang membutuhkan</li>
+                        <li><strong>Program "Peer Teaching Tajwid":</strong> Kelompok tutor sebaya untuk membantu teman yang kesulitan membaca Al-Qur'an</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PANDUAN PERUMUSAN PROGRAM -->
+            <section id="panduan">
+                <h2>📋 Panduan Merumuskan Program</h2>
+                <p>Untuk merumuskan program yang efektif dan berdampak, gunakan kerangka <strong>SMART</strong>:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kriteria SMART</th>
+                            <th>Penjelasan</th>
+                            <th>Contoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>S - Specific</strong> (Spesifik)</td>
+                            <td>Program harus jelas dan terukur</td>
+                            <td>"Mengurangi sampah plastik di sekolah" (bukan "menjaga kebersihan")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M - Measurable</strong> (Terukur)</td>
+                            <td>Ada indikator keberhasilan yang dapat diukur</td>
+                            <td>"Mengurangi 50% sampah plastik dalam 1 bulan"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A - Achievable</strong> (Dapat Dicapai)</td>
+                            <td>Program realistis dan dapat dilaksanakan</td>
+                            <td>Melibatkan 10 siswa sebagai relawan, bukan seluruh sekolah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>R - Relevant</strong> (Relevan)</td>
+                            <td>Sesuai dengan nilai Islam dan kebutuhan lingkungan</td>
+                            <td>Berbasis Q.S. An-Nahl: 64 tentang rahmat bagi alam</td>
+                        </tr>
+                        <tr>
+                            <td><strong>T - Time-bound</strong> (Batas Waktu)</td>
+                            <td>Ada timeline yang jelas</td>
+                            <td>"Pelaksanaan selama 4 minggu ke depan"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="project-box">
+                    <h4>📝 Template Perumusan Program</h4>
+                    <p><strong>Nama Program:</strong> [Isi nama program yang menarik dan inspiratif]</p>
+                    <p><strong>Dasar Nilai Islam:</strong> [Sebutkan ayat/hadis yang menjadi landasan]</p>
+                    <p><strong>Tujuan:</strong> [Apa yang ingin dicapai?]</p>
+                    <p><strong>Target Peserta:</strong> [Siapa yang akan terlibat?]</p>
+                    <p><strong>Langkah-Langkah:</strong> [Jelaskan 3-5 langkah utama]</p>
+                    <p><strong>Timeline:</strong> [Berapa lama program dilaksanakan?]</p>
+                    <p><strong>Indikator Keberhasilan:</strong> [Bagaimana mengukur keberhasilan?]</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Thomas, J. W. (2000). <em>A Review of Research on Project-Based Learning</em>. San Francisco: The Autodesk Foundation.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Wawasan Al-Qur'an tentang Dakwah dan Amar Ma'ruf Nahi Munkar</em>. Jakarta: Lentera Hati.</li>
+                    <li>Lickona, T. (2019). <em>Educating for Character: How Our Schools Can Teach Respect and Responsibility</em>. New York: Bantam Books.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 4</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang aplikasi nilai ketaatan dan kemampuan merumuskan program. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 4 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="kelompok">Nama Kelompok (jika bekerja dalam tim) *</label>
+                        <input type="text" id="kelompok" name="Nama_Kelompok" required placeholder="Contoh: Kelompok 1 - Pejuang Go-Green">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Model pembelajaran yang mengajak siswa terlibat dalam proyek nyata dengan dampak sosial disebut...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Problem-Based Learning</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Project-Based Learning</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Discovery Learning</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Inquiry Learning</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Hadis "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya" mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Mencari keuntungan pribadi</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Memberikan manfaat dan kontribusi positif bagi orang lain</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Menghindari interaksi sosial</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Fokus pada ibadah pribadi saja</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Dalam konteks literasi digital, Q.S. An-Nisa: 59 mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Menyebarkan semua informasi yang diterima</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Melakukan verifikasi (tabayyun) sebelum menyebarkan informasi</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Menghindari media sosial sepenuhnya</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Hanya mengikuti opini mayoritas</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Kriteria SMART dalam perumusan program berarti...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Simple, Mudah, Asik, Ramah, Terbuka</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Specific, Measurable, Achievable, Relevant, Time-bound</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Cepat, Mantap, Aman, Rapi, Tenang</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Serius, Mandiri, Aktif, Responsif, Terbuka</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Salah satu contoh program nyata berbasis nilai Islam di sekolah adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Program "Go-Green Islami" untuk mengurangi sampah plastik</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Program belajar kelompok tanpa tujuan jelas</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Program bermain game online bersama</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Program menonton film tanpa diskusi</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan 6 (enam) tahapan sintaks Project-Based Learning (PjBL) dan berikan contoh konkret penerapannya dalam program yang akan Anda rancang! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Rumuskan sebuah program nyata yang akan Anda lakukan di sekolah atau masyarakat dalam 1 bulan ke depan! Gunakan kerangka SMART (Specific, Measurable, Achievable, Relevant, Time-bound) dan sertakan dasar nilai Islam (ayat/hadis) yang melandasinya! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Bagaimana program yang Anda rancang dapat memberikan kontribusi positif bagi lingkungan sekitar dan sekaligus memperkuat karakter Anda sebagai pelajar Pancasila? Jelaskan minimal 3 dimensi Profil Pelajar Pancasila yang akan berkembang melalui program tersebut! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="3.html" class="btn-nav">← Pertemuan 3: Kandungan Ayat</a>
+                <a href="5.html" class="btn-nav">Pertemuan 5: Aksi Pelestarian Alam →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

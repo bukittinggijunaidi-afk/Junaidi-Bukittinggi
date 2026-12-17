@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 9: Kontribusi Ilmuwan Muslim - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .scientist-card {
+            background: linear-gradient(135deg, #fff8e1, #fff3e0);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .scientist-card h4 { margin-top: 0; color: #b36b00; }
+        .scientist-card .era { 
+            display: inline-block; 
+            background: var(--secondary-color); 
+            color: white; 
+            padding: 3px 10px; 
+            border-radius: 12px; 
+            font-size: 0.85rem; 
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .timeline-box h4 { margin-top: 0; color: #1976d2; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 4 | PERTEMUAN 9</p>
+            <h1>Kontribusi Ilmuwan Muslim di Masa Lalu terhadap Perkembangan IPTEK Dunia</h1>
+            <p>Biographical Study, Semangat Keilmuan Islam, dan Inspirasi bagi Generasi Digital</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Pernahkah Anda bertanya-tanya: <em>"Siapa penemu angka nol? Siapa bapak kedokteran modern? Siapa yang mengembangkan aljabar?"</em> Jawabannya mungkin akan mengejutkan Anda — mereka semua adalah <strong>ilmuwan Muslim</strong> yang hidup berabad-abad sebelum era modern!</p>
+                <p>Antara abad ke-8 hingga ke-15 Masehi, dunia Islam mengalami <strong>"Zaman Keemasan Islam"</strong> (<em>The Islamic Golden Age</em>). Pada masa ini, peradaban Islam menjadi pusat ilmu pengetahuan dunia, sementara Eropa masih berada dalam "Abad Kegelapan" (<em>Dark Ages</em>). Ilmuwan Muslim tidak hanya menerjemahkan karya-karya Yunani, Persia, dan India, tetapi juga <strong>mengembangkan, mengoreksi, dan menciptakan</strong> teori-teori baru yang menjadi fondasi sains modern.</p>
+                <p>Pertemuan ini menggunakan pendekatan <strong>Biographical Study & Project-Based Learning</strong>. Anda akan diajak menelusuri jejak para ilmuwan Muslim legendaris, memahami semangat keilmuan mereka yang berbasis pada nilai-nilai Islam, dan merefleksikan bagaimana semangat tersebut dapat diimplementasikan dalam kehidupan Anda sebagai pelajar di era digital.</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis tentang Menuntut Ilmu</h2>
+                
+                <h3>1. Q.S. Al-Mujadilah/58:11 (Derajat Orang Berilmu)</h3>
+                <div class="arabic-text">
+                    يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ
+                </div>
+                <div class="translation">
+                    "...Allah akan <span class="highlight">mengangkat orang-orang yang beriman</span> di antaramu dan <span class="highlight">orang-orang yang diberi ilmu</span> beberapa derajat..."
+                </div>
+
+                <h3>2. Q.S. Ar-Rahman/55:33 (Tantangan Menguasai IPTEK)</h3>
+                <div class="arabic-text">
+                    يَا مَعْشَرَ الْجِنِّ وَالْإِنْسِ إِنِ اسْتَطَعْتُمْ أَنْ تَنْفُذُوا مِنْ أَقْطَارِ السَّمَاوَاتِ وَالْأَرْضِ فَانْفُذُوا ۚ لَا تَنْفُذُونَ إِلَّا بِسُلْطَانٍ
+                </div>
+                <div class="translation">
+                    "Wahai golongan jin dan manusia! Jika kamu sanggup menembus (melintasi) penjuru langit dan bumi, maka tembuslah. Kamu tidak akan mampu menembusnya kecuali dengan <span class="highlight">kekuatan (ilmu/teknologi)</span>."
+                </div>
+
+                <h3>3. Q.S. Taha/20:114 (Doa Meminta Ilmu)</h3>
+                <div class="arabic-text">
+                    وَقُلْ رَبِّ زِدْنِي عِلْمًا
+                </div>
+                <div class="translation">
+                    "Dan katakanlah (Muhammad), 'Ya Tuhanku, <span class="highlight">tambahkanlah ilmu kepadaku</span>.'"
+                </div>
+
+                <h3>4. Hadis tentang Kewajiban Menuntut Ilmu</h3>
+                <div class="arabic-text">
+                    طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ
+                </div>
+                <div class="translation">
+                    "Menuntut ilmu itu <span class="highlight">wajib atas setiap Muslim</span>." (HR. Ibnu Majah)
+                </div>
+
+                <h3>5. Hadis tentang Keutamaan Ilmuwan</h3>
+                <div class="arabic-text">
+                    فَضْلُ الْعَالِمِ عَلَى الْعَابِدِ كَفَضْلِي عَلَى أَدْنَاكُمْ
+                </div>
+                <div class="translation">
+                    "Keutamaan orang berilmu dibanding orang yang (hanya) rajin beribadah adalah seperti keutamaanku dibanding orang yang paling rendah di antara kalian." (HR. Tirmidzi)
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Mengapa Islam Mendorong Penguasaan IPTEK?</h4>
+                    <p>Islam tidak memisahkan antara ilmu agama (<em>naqli</em>) dan ilmu umum (<em>aqli</em>). Keduanya bersumber dari Allah SWT. Mempelajari astronomi untuk menentukan waktu shalat, mempelajari kedokteran untuk menyembuhkan penyakit, mempelajari matematika untuk menghitung warisan — semua itu adalah <strong>ibadah</strong>. Inilah yang membuat peradaban Islam mencapai puncak kejayaannya: para ilmuwan bekerja dengan <strong>niat ibadah</strong>, bukan sekadar ambisi duniawi.</p>
+                </div>
+            </section>
+
+            <!-- PROFIL ILMUWAN MUSLIM -->
+            <section id="ilmuwan">
+                <h2>🧠 7 Ilmuwan Muslim Legendaris dan Kontribusinya</h2>
+                <p>Berikut adalah profil singkat para ilmuwan Muslim yang kontribusinya masih dirasakan hingga hari ini:</p>
+
+                <div class="scientist-card">
+                    <span class="era">780-850 M | Baghdad</span>
+                    <h4>🔢 Muhammad bin Musa Al-Khawarizmi — Bapak Aljabar</h4>
+                    <p><strong>Bidang:</strong> Matematika, Astronomi, Geografi</p>
+                    <p><strong>Karya Utama:</strong> <em>Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala</em> (Buku Ringkas tentang Perhitungan Aljabar dan Perbandingan)</p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Menciptakan istilah <strong>"Aljabar"</strong> (dari kata <em>al-jabr</em> dalam judul bukunya)</li>
+                        <li>Memperkenalkan <strong>sistem angka desimal</strong> dan konsep <strong>angka nol (0)</strong> ke dunia Barat</li>
+                        <li>Istilah <strong>"Algoritma"</strong> berasal dari latinisasi namanya (<em>Algoritmi</em>)</li>
+                        <li>Mengembangkan tabel trigonometri sinus dan cosinus</li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Tanpa Al-Khawarizmi, tidak akan ada komputer, smartphone, atau mesin pencari Google seperti yang kita gunakan hari ini!</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">980-1037 M | Bukhara</span>
+                    <h4>⚕️ Ibnu Sina (Avicenna) — Bapak Kedokteran Modern</h4>
+                    <p><strong>Bidang:</strong> Kedokteran, Filsafat, Astronomi</p>
+                    <p><strong>Karya Utama:</strong> <em>Al-Qanun fi at-Thibb</em> (The Canon of Medicine / Kitab Undang-Undang Kedokteran)</p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Menulis ensiklopedia kedokteran yang menjadi <strong>referensi utama di universitas Eropa selama 600 tahun</strong></li>
+                        <li>Mengidentifikasi penyakit menular dan konsep karantina</li>
+                        <li>Menemukan perbedaan antara <em>meningitis</em> dan penyakit kepala lainnya</li>
+                        <li>Memperkenalkan metode <strong>uji klinis</strong> dan <strong>evidence-based medicine</strong></li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Metode uji klinis yang ia pelopori menjadi standar WHO dalam pengembangan vaksin dan obat-obatan modern.</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">973-1048 M | Khwarazm</span>
+                    <h4>🌍 Al-Biruni — Bapak Geodesi & Antropologi</h4>
+                    <p><strong>Bidang:</strong> Astronomi, Geografi, Matematika, Sejarah</p>
+                    <p><strong>Karya Utama:</strong> <em>Al-Qanun al-Mas'udi</em>, <em>Kitab al-Hind</em></p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Menghitung <strong>jari-jari bumi</strong> dengan akurasi 99,2% (hanya selisih 17 km dari nilai modern!)</li>
+                        <li>Menulis studi antropologis pertama tentang India (<em>Kitab al-Hind</em>)</li>
+                        <li>Mengembangkan astrolab dan alat ukur astronomi</li>
+                        <li>Menguasai <strong>6 bahasa</strong> dan menulis 146 buku</li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Metode ilmiahnya menjadi fondasi geodesi modern dan studi lintas budaya.</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">721-782 M | Kufah</span>
+                    <h4>🧪 Jabir bin Hayyan — Bapak Kimia Modern</h4>
+                    <p><strong>Bidang:</strong> Kimia, Alkimia</p>
+                    <p><strong>Karya Utama:</strong> <em>Kitab al-Kimya</em>, <em>Kitab al-Aksiyar</em></p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Menemukan <strong>asam nitrat, asam klorida, dan aqua regia</strong></li>
+                        <li>Mengembangkan teknik <strong>distilasi, kristalisasi, dan evaporasi</strong></li>
+                        <li>Menciptakan lebih dari <strong>20 jenis peralatan laboratorium</strong></li>
+                        <li>Mengubah alkimia (ilmu mistis) menjadi <strong>kimia eksperimental</strong></li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Teknik laboratorium yang ia ciptakan masih digunakan di laboratorium kimia modern hingga hari ini.</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">865-925 M | Ray</span>
+                    <h4>🏥 Ar-Razi (Rhazes) — Bapak Pediatri & Rumah Sakit</h4>
+                    <p><strong>Bidang:</strong> Kedokteran, Kimia, Filsafat</p>
+                    <p><strong>Karya Utama:</strong> <em>Al-Hawi fi at-Tibb</em> (The Comprehensive Book on Medicine)</p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Pertama kali membedakan antara <strong>cacar dan campak</strong></li>
+                        <li>Mendirikan <strong>rumah sakit modern pertama</strong> di Baghdad</li>
+                        <li>Menulis lebih dari <strong>200 karya</strong> dalam berbagai bidang</li>
+                        <li>Memperkenalkan etika kedokteran dan pentingnya observasi klinis</li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Konsep rumah sakit modern dan etika kedokteran yang ia pelopori masih menjadi standar WHO.</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">1000-1070 M | Kordoba</span>
+                    <h4>🔪 Al-Zahrawi (Abulcasis) — Bapak Bedah Modern</h4>
+                    <p><strong>Bidang:</strong> Bedah, Kedokteran</p>
+                    <p><strong>Karya Utama:</strong> <em>Kitab at-Tasrif</em></p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Menciptakan lebih dari <strong>200 alat bedah</strong> (scalpel, forceps, bone saw)</li>
+                        <li>Memperkenalkan teknik <strong>catgut</strong> untuk jahitan internal (masih digunakan hingga kini!)</li>
+                        <li>Menulis ensiklopedia bedah pertama yang menjadi referensi Eropa selama 500 tahun</li>
+                        <li>Memelopori teknik operasi caesar yang aman</li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Banyak alat bedah modern yang ia ciptakan masih digunakan dalam bentuk yang disempurnakan.</p>
+                </div>
+
+                <div class="scientist-card">
+                    <span class="era">1126-1198 M | Kordoba</span>
+                    <h4>📚 Ibnu Rusyd (Averroes) — Bapak Filsafat Rasional</h4>
+                    <p><strong>Bidang:</strong> Filsafat, Kedokteran, Hukum, Astronomi</p>
+                    <p><strong>Karya Utama:</strong> <em>Tahafut at-Tahafut</em> (The Incoherence of the Incoherence)</p>
+                    <p><strong>Kontribusi:</strong></p>
+                    <ul>
+                        <li>Mendamaikan <strong>akal (filsafat) dan wahyu (agama)</strong></li>
+                        <li>Komentator terbesar karya Aristoteles yang mempengaruhi Renaissance Eropa</li>
+                        <li>Memelopori konsep <strong>sebab-akibat</strong> dalam sains</li>
+                        <li>Menulis ensiklopedia kedokteran <em>Al-Kulliyat fi at-Tibb</em></li>
+                    </ul>
+                    <p><strong>Relevansi Modern:</strong> Pemikirannya mempengaruhi para filsuf Eropa seperti Thomas Aquinas, yang menjadi fondasi filsafat Barat modern.</p>
+                </div>
+            </section>
+
+            <!-- TABEL PERBANDINGAN -->
+            <section id="perbandingan">
+                <h2>📊 Peta Kontribusi Ilmuwan Muslim terhadap Dunia Modern</h2>
+                <p>Berikut adalah ringkasan kontribusi para ilmuwan Muslim dan warisannya di era modern:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ilmuwan</th>
+                            <th>Bidang</th>
+                            <th>Karya Monumental</th>
+                            <th>Warisan di Era Modern</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Al-Khawarizmi</strong></td>
+                            <td>Matematika</td>
+                            <td>Aljabar, Algoritma, Angka Nol</td>
+                            <td>Fondasi komputer, programming, kalkulator</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ibnu Sina</strong></td>
+                            <td>Kedokteran</td>
+                            <td>Al-Qanun fi at-Thibb</td>
+                            <td>Uji klinis, ensiklopedia medis, farmakologi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Al-Biruni</strong></td>
+                            <td>Astronomi & Geografi</td>
+                            <td>Perhitungan jari-jari bumi</td>
+                            <td>Geodesi, GPS, studi lintas budaya</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jabir bin Hayyan</strong></td>
+                            <td>Kimia</td>
+                            <td>Penemuan asam & distilasi</td>
+                            <td>Laboratorium kimia modern, industri farmasi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ar-Razi</strong></td>
+                            <td>Kedokteran</td>
+                            <td>Al-Hawi, RS modern pertama</td>
+                            <td>Pediatri, rumah sakit, etika medis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Al-Zahrawi</strong></td>
+                            <td>Bedah</td>
+                            <td>Kitab at-Tasrif, 200+ alat bedah</td>
+                            <td>Alat bedah modern, teknik operasi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ibnu Rusyd</strong></td>
+                            <td>Filsafat</td>
+                            <td>Tahafut at-Tahafut</td>
+                            <td>Rasionalisme, Renaissance Eropa</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="timeline-box">
+                    <h4>📅 Garis Waktu Zaman Keemasan Islam</h4>
+                    <ul>
+                        <li><strong>Abad ke-8:</strong> Didirikannya <em>Baitul Hikmah</em> (House of Wisdom) di Baghdad oleh Khalifah Harun ar-Rasyid — pusat penerjemahan dan penelitian terbesar di dunia</li>
+                        <li><strong>Abad ke-9:</strong> Al-Khawarizmi menulis buku Aljabar; Jabir bin Hayyan mengembangkan kimia eksperimental</li>
+                        <li><strong>Abad ke-10:</strong> Ar-Razi mendirikan rumah sakit modern; Al-Biruni menghitung jari-jari bumi</li>
+                        <li><strong>Abad ke-11:</strong> Ibnu Sina menulis <em>Al-Qanun</em>; Omar Khayyam mengembangkan kalender Jalali (lebih akurat dari kalender Gregorian!)</li>
+                        <li><strong>Abad ke-12:</strong> Ibnu Rusyd mempengaruhi filsafat Eropa; Al-Idrisi membuat peta dunia paling akurat</li>
+                        <li><strong>Abad ke-13-14:</strong> Ibnu an-Nafis menemukan sirkulasi darah pulmonal (300 tahun sebelum William Harvey)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SEMANGAT KEILMUAN -->
+            <section id="semangat">
+                <h2>🌟 7 Nilai Keilmuan yang Dapat Diteladani</h2>
+                <p>Apa yang membuat para ilmuwan Muslim tersebut begitu hebat? Bukan hanya kecerdasan intelektual, tetapi juga <strong>nilai-nilai spiritual dan karakter</strong> yang mereka miliki:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nilai Keilmuan</th>
+                            <th>Contoh dari Ilmuwan Muslim</th>
+                            <th>Implementasi bagi Pelajar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Niat Ibadah</strong></td>
+                            <td>Al-Khawarizmi bekerja di Baitul Hikmah sebagai bentuk pengabdian kepada Allah</td>
+                            <td>Belajar dengan niat mencari ridha Allah, bukan sekadar nilai</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Ketekunan (Istiqamah)</strong></td>
+                            <td>Ibnu Sina membaca <em>Metafisika</em> Aristoteles 40 kali sampai paham</td>
+                            <td>Tidak mudah menyerah saat menghadapi materi sulit</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Objektivitas Ilmiah</strong></td>
+                            <td>Al-Biruni mengkritik bahkan karya Ptolemeus jika tidak sesuai data</td>
+                            <td>Jujur dalam penelitian, tidak memanipulasi data</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Keterbukaan Intelektual</strong></td>
+                            <td>Para ilmuwan Muslim menerjemahkan karya Yunani, Persia, India</td>
+                            <td>Terbuka pada ilmu dari sumber manapun, tidak fanatik</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Observasi & Eksperimen</strong></td>
+                            <td>Jabir bin Hayyan melakukan ribuan eksperimen di laboratorium</td>
+                            <td>Rajin melakukan praktikum, tidak hanya teori</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Kebermanfaatan Sosial</strong></td>
+                            <td>Ar-Razi mengobati pasien miskin secara gratis</td>
+                            <td>Menggunakan ilmu untuk membantu sesama</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Disiplin Waktu</strong></td>
+                            <td>Ibnu Sina membagi waktunya: shalat, belajar, mengajar, menulis, istirahat</td>
+                            <td>Membuat jadwal belajar yang seimbang dengan ibadah</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Deep Learning: Kaitan dengan Profil Pelajar Pancasila</h4>
+                    <p>Para ilmuwan Muslim adalah teladan nyata dari <strong>Profil Pelajar Pancasila</strong>:</p>
+                    <ul>
+                        <li><strong>Beriman, Bertakwa, Berakhlak Mulia:</strong> Niat ibadah dalam menuntut ilmu</li>
+                        <li><strong>Bernalar Kritis:</strong> Observasi, eksperimen, dan objektivitas ilmiah</li>
+                        <li><strong>Kreatif:</strong> Menciptakan teori dan penemuan baru</li>
+                        <li><strong>Mandiri:</strong> Tekun belajar tanpa menunggu disuruh</li>
+                        <li><strong>Bergotong Royong:</strong> Berkolaborasi di Baitul Hikmah dan rumah sakit</li>
+                        <li><strong>Berkebinekaan Global:</strong> Menguasai berbagai bahasa dan budaya</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- IMPLEMENTASI ERA DIGITAL -->
+            <section id="implementasi">
+                <h2>🚀 Meneladani Ilmuwan Muslim di Era Digital</h2>
+                <p>Bagaimana Anda sebagai pelajar SMP di tahun 2026 dapat meneladani semangat para ilmuwan Muslim tersebut? Berikut adalah panduan konkret:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nilai Ilmuwan</th>
+                            <th>Aksi Nyata di Era Digital</th>
+                            <th>Aplikasi/Platform yang Dapat Digunakan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ketekunan</strong></td>
+                            <td>Mengikuti kursus online gratis (Coursera, Khan Academy, Ruangguru)</td>
+                            <td>Khan Academy, Zenius, YouTube Edu</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objektivitas</strong></td>
+                            <td>Melakukan tabayyun sebelum share informasi</td>
+                            <td>TurnBackHoax.id, CekFakta.com</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kreativitas</strong></td>
+                            <td>Membuat konten edukatif Islami di media sosial</td>
+                            <td>Canva, CapCut, TikTok Edu</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Observasi</strong></td>
+                            <td>Melakukan proyek sains sederhana di rumah</td>
+                            <td>WikiHow, Science Kids, Lab Virtual PhET</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kebermanfaatan</strong></td>
+                            <td>Mengajar teman yang kesulitan belajar (tutor sebaya)</td>
+                            <td>Zoom, Google Meet, WhatsApp Group</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Keterbukaan</strong></td>
+                            <td>Mengakses jurnal dan buku digital dari berbagai negara</td>
+                            <td>Google Scholar, Perpustakaan Digital IPUSNAS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disiplin</strong></td>
+                            <td>Menggunakan fitur Screen Time untuk mengatur waktu belajar</td>
+                            <td>Forest App, Google Calendar, Notion</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="scientist-card">
+                    <h4>🎯 Contoh Proyek Pelajar: "Al-Khawarizmi Digital Challenge"</h4>
+                    <p><strong>Nama Proyek:</strong> "Al-Khawarizmi Digital Challenge — Coding untuk Umat"</p>
+                    <p><strong>Inspirasi:</strong> Al-Khawarizmi sebagai bapak algoritma</p>
+                    <p><strong>Tujuan:</strong> Mengajarkan dasar-dasar programming kepada 50 siswa SMP dalam 1 bulan</p>
+                    <p><strong>Langkah-Langkah:</strong></p>
+                    <ol>
+                        <li>Belajar dasar coding melalui Scratch atau Python (gratis di Code.org)</li>
+                        <li>Membuat video tutorial coding dalam bahasa Indonesia</li>
+                        <li>Mengadakan workshop online untuk adik kelas</li>
+                        <li>Membuat proyek aplikasi sederhana (misal: kalkator zakat, jadwal shalat)</li>
+                        <li>Mendokumentasikan dan membagikan di GitHub/YouTube</li>
+                    </ol>
+                    <p><strong>Dasar Dalil:</strong> Q.S. Ar-Rahman: 33 (menguasai IPTEK) & Hadis "Sebaik-baik manusia yang paling bermanfaat"</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Al-Hassan, A. Y., & Hill, D. R. (2002). <em>Islamic Technology: An Illustrated History</em>. Cambridge: Cambridge University Press.</li>
+                    <li>Saliba, G. (2007). <em>Islamic Science and the Making of the European Renaissance</em>. Cambridge: MIT Press.</li>
+                    <li>Nasr, S. H. (2019). <em>Science and Civilization in Islam</em>. Chicago: Kazi Publications.</li>
+                    <li>Al-Khalili, J. (2019). <em>Pathfinders: The Golden Age of Arabic Science</em>. London: Allen Lane.</li>
+                    <li>1001 Inventions. (2024). <em>The Islamic Foundation for Science, Technology and Civilization</em>. Diakses dari 1001inventions.com.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Wawasan Al-Qur'an tentang Ilmu Pengetahuan</em>. Jakarta: Lentera Hati.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 9</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang kontribusi ilmuwan Muslim dan semangat keilmuan Islam. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 9 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="ilmuwan">Ilmuwan Muslim Favorit Anda *</label>
+                        <input type="text" id="ilmuwan" name="Ilmuwan_Favorit" required placeholder="Contoh: Al-Khawarizmi, Ibnu Sina, dll">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Ilmuwan Muslim yang dikenal sebagai "Bapak Aljabar" dan pencipta konsep algoritma adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Ibnu Sina</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Al-Khawarizmi</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Al-Biruni</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Jabir bin Hayyan</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Karya monumental Ibnu Sina yang menjadi referensi utama kedokteran di Eropa selama 600 tahun adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Kitab al-Hawi</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Kitab at-Tasrif</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Al-Qanun fi at-Thibb</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Tahafut at-Tahafut</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Berdasarkan Q.S. Ar-Rahman/55:33, Allah menantang jin dan manusia untuk menembus penjuru langit dan bumi dengan...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Kekayaan yang melimpah</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Kekuatan/ilmu (sultan)</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Bantuan malaikat</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Keajaiban alam</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Ilmuwan Muslim yang dikenal sebagai "Bapak Kimia Modern" dan menemukan asam nitrat adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Ar-Razi</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Al-Zahrawi</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Jabir bin Hayyan</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Ibnu Rusyd</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Pusat penerjemahan dan penelitian terbesar di dunia pada masa Abbasiyah yang didirikan oleh Khalifah Harun ar-Rasyid disebut...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Baitul Maqdis</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Baitul Hikmah</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Baitullah</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Baitul Mal</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Pilihlah 1 (satu) ilmuwan Muslim yang paling menginspirasi Anda! Jelaskan: (a) biografi singkatnya, (b) kontribusi utamanya, (c) mengapa Anda mengaguminya, dan (d) bagaimana semangatnya dapat memotivasi Anda dalam belajar! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Jelaskan 3 (tiga) nilai keilmuan yang dapat diteladani dari para ilmuwan Muslim! Berikan contoh konkret bagaimana Anda dapat menerapkan nilai-nilai tersebut dalam kehidupan sehari-hari sebagai pelajar di era digital! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Rancanglah sebuah proyek sederhana yang terinspirasi dari semangat ilmuwan Muslim! Gunakan format: (a) Nama Proyek, (b) Ilmuwan yang Menginspirasi, (c) Tujuan, (d) Langkah-Langkah Pelaksanaan, (e) Dasar Dalil, dan (f) Manfaat bagi masyarakat! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="8.html" class="btn-nav">← Pertemuan 8: UTS</a>
+                <a href="10.html" class="btn-nav">Pertemuan 10: Aplikasi Digital →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

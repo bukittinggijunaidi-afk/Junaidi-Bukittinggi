@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 7: Dampak Media Sosial & Perangkat Digital - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .warning-box {
+            background-color: #ffebee;
+            border-left: 5px solid #c62828;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 { margin-top: 0; color: #c62828; }
+
+        .positive-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .positive-box h4 { margin-top: 0; color: #1976d2; }
+
+        .swot-box {
+            background-color: #fff8e1;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .swot-box h4 { margin-top: 0; color: #b36b00; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 3 | PERTEMUAN 7</p>
+            <h1>Dampak Positif dan Negatif Penggunaan Media Sosial dan Perangkat Digital</h1>
+            <p>Analisis SWOT Digital, Etika Islami, dan Konsep <em>Maslahat-Mudharat</em> di Era Society 5.0</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Revolusi digital telah mengubah wajah peradaban manusia secara drastis. Menurut data <em>We Are Social</em> (2025), lebih dari <strong>70% populasi Indonesia</strong> adalah pengguna aktif media sosial, dengan rata-rata waktu penggunaan mencapai <strong>3-4 jam per hari</strong>. Generasi Z dan Alpha bahkan tumbuh sebagai <em>digital native</em>—mereka tidak mengenal dunia tanpa internet.</p>
+                <p>Perangkat digital (smartphone, laptop, tablet) dan media sosial (Instagram, TikTok, WhatsApp, YouTube) bagaikan <strong>pisau bermata dua</strong>. Di satu sisi, ia membuka jendela dunia, memudahkan komunikasi, dan menjadi sarana dakwah yang luar biasa. Di sisi lain, ia membawa ancaman serius: kecanduan, cyberbullying, hoaks, FOMO (<em>Fear of Missing Out</em>), hingga degradasi akhlak.</p>
+                <p>Pertemuan ini menggunakan pendekatan <strong>Diskusi Kritis & Analisis SWOT Digital</strong>. Anda akan diajak untuk tidak hanya melihat fenomena permukaan, tetapi juga <em>menganalisis</em> secara mendalam dampak positif dan negatif media sosial dari perspektif Islam—khususnya melalui konsep <em>maslahat</em> (manfaat) dan <em>mudharat</em> (kerusakan).</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis tentang Penggunaan Waktu & Informasi</h2>
+                
+                <h3>1. Q.S. Al-Isra/17:36 (Larangan Mengikuti yang Tidak Diketahui)</h3>
+                <div class="arabic-text">
+                    وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ ۚ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا
+                </div>
+                <div class="translation">
+                    "Dan janganlah kamu mengikuti sesuatu yang tidak kamu ketahui. Karena <span class="highlight">pendengaran, penglihatan, dan hati</span>, semua itu akan diminta pertanggungan jawabnya."
+                </div>
+
+                <h3>2. Q.S. Al-Qasas/28:77 (Keseimbangan Dunia-Akhirat)</h3>
+                <div class="arabic-text">
+                    وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَ ۖ وَلَا تَنْسَ نَصِيبَكَ مِنَ الدُّنْيَا
+                </div>
+                <div class="translation">
+                    "Dan <span class="highlight">carilah pada apa yang telah dianugerahkan Allah kepadamu (kebahagiaan) negeri akhirat</span>, dan <span class="highlight">janganlah kamu melupakan bagianmu dari (kenikmatan) duniawi</span>..."
+                </div>
+
+                <h3>3. Hadis tentang Nikmat Waktu Luang dan Kesehatan (Riwayat Bukhari)</h3>
+                <div class="arabic-text">
+                    نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنْ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ
+                </div>
+                <div class="translation">
+                    "Dua nikmat yang banyak manusia tertipu di dalamnya: <span class="highlight">kesehatan dan waktu luang</span>." (HR. Bukhari)
+                </div>
+
+                <h3>4. Hadis tentang Menjaga Pandangan dan Lisan/Jari</h3>
+                <div class="arabic-text">
+                    اِضْمَنْ لِي سِتًّا مِنْ أَنْفُسِكُمْ أَضْمَنْ لَكُمُ الْجَنَّةَ... وَغُضُّوا أَبْصَارَكُمْ...
+                </div>
+                <div class="translation">
+                    "Jaminlah enam perkara dari diri kalian, maka aku jamin surga untuk kalian: ... <span class="highlight">jagalah pandangan kalian</span>..." (HR. Ahmad)
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Konsep <em>Maslahat-Mudharat</em> dalam Fikih Digital</h4>
+                    <p>Kaidah fikih menyatakan: <em>"Darul mafasid muqaddamun 'ala jalbil mashalih"</em> (menolak kerusakan didahulukan daripada mengambil manfaat). Dalam konteks media sosial, kita harus <strong>memaksimalkan manfaat</strong> (maslahat) dan <strong>meminimalkan kerusakan</strong> (mudharat). Perangkat digital itu sendiri <em>mubah</em> (boleh), tetapi penggunaannya bisa menjadi <em>wajib, sunnah, haram, makruh, atau mubah</em> tergantung konteks dan dampaknya.</p>
+                </div>
+            </section>
+
+            <!-- ANALISIS SWOT DIGITAL -->
+            <section id="analisis">
+                <h2>🧠 Analisis SWOT: Dampak Media Sosial & Perangkat Digital</h2>
+                <p>Metode <strong>SWOT</strong> (<em>Strengths, Weaknesses, Opportunities, Threats</em>) adalah alat analisis yang sangat efektif untuk memetakan dampak media sosial secara komprehensif. Berikut adalah penerapannya dalam konteks pelajar SMP:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Aspek</th>
+                            <th>Penjelasan & Contoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3"><strong>💪 Strengths (Kekuatan/Dampak Positif Internal)</strong></td>
+                            <td>Akses Ilmu Tanpa Batas</td>
+                            <td>Video tutorial, e-book, kursus online gratis (Ruangguru, Zenius, YouTube Edu)</td>
+                        </tr>
+                        <tr>
+                            <td>Sarana Dakwah & Silaturahmi</td>
+                            <td>Mengirim ayat, hadis, motivasi Islami; menjaga kontak dengan keluarga jauh</td>
+                        </tr>
+                        <tr>
+                            <td>Pengembangan Kreativitas</td>
+                            <td>Membuat konten edukatif, desain grafis, coding, musik digital</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>😔 Weaknesses (Kelemahan/Dampak Negatif Internal)</strong></td>
+                            <td>Kecanduan & Adiksi</td>
+                            <td>Scrolling berjam-jam, sulit lepas dari HP, penurunan fokus belajar</td>
+                        </tr>
+                        <tr>
+                            <td>Penurunan Kesehatan Fisik</td>
+                            <td>Mata lelah, gangguan tidur, postur tubuh buruk, obesitas</td>
+                        </tr>
+                        <tr>
+                            <td>Penurunan Kesehatan Mental</td>
+                            <td>Kecemasan, depresi, FOMO, <em>body image</em> negatif akibat perbandingan sosial</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>🚀 Opportunities (Peluang/Dampak Positif Eksternal)</strong></td>
+                            <td>Jejaring Global</td>
+                            <td>Terhubung dengan komunitas positif, mentor, peluang beasiswa internasional</td>
+                        </tr>
+                        <tr>
+                            <td>Pemberdayaan Ekonomi</td>
+                            <td>Usaha online, affiliate marketing, konten kreator halal</td>
+                        </tr>
+                        <tr>
+                            <td>Aktivisme Sosial</td>
+                            <td>Penggalangan dana, kampanye lingkungan, gerakan kemanusiaan</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>⚠️ Threats (Ancaman/Dampak Negatif Eksternal)</strong></td>
+                            <td>Cyberbullying</td>
+                            <td>Perundungan online, komentar jahat, doxing, ancaman virtual</td>
+                        </tr>
+                        <tr>
+                            <td>Konten Berbahaya</td>
+                            <td>Pornografi, kekerasan, radikalisme, judi online, penipuan</td>
+                        </tr>
+                        <tr>
+                            <td>Pencurian Data & Privasi</td>
+                            <td>Penyalahgunaan data pribadi, <em>phishing</em>, <em>identity theft</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="positive-box">
+                    <h4>✨ 7 Dampak Positif Media Sosial jika Dikelola dengan Bijak</h4>
+                    <ol>
+                        <li><strong>Memperluas Wawasan:</strong> Akses ke ribuan sumber ilmu dari seluruh dunia dalam hitungan detik.</li>
+                        <li><strong>Memudahkan Silaturahmi:</strong> Menjaga hubungan dengan keluarga, teman, dan guru meski berjauhan.</li>
+                        <li><strong>Sarana Dakwah Kreatif:</strong> Membuat konten Islami yang menarik untuk generasi muda.</li>
+                        <li><strong>Mengasah Kreativitas:</strong> Belajar desain, video editing, coding, menulis, dll.</li>
+                        <li><strong>Membangun Jejaring Profesional:</strong> Terhubung dengan mentor dan komunitas positif.</li>
+                        <li><strong>Meningkatkan Literasi Digital:</strong> Kemampuan mengolah informasi yang penting di abad 21.</li>
+                        <li><strong>Aktivisme Sosial:</strong> Menggerakkan kampanye kebaikan (sedekah, lingkungan, anti-bullying).</li>
+                    </ol>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ 7 Dampak Negatif Media Sosial yang Harus Diwaspadai</h4>
+                    <ol>
+                        <li><strong>Kecanduan Gadget:</strong> Menghabiskan 5+ jam/hari untuk scrolling tanpa tujuan jelas.</li>
+                        <li><strong>Cyberbullying:</strong> Menjadi pelaku atau korban perundungan online yang merusak mental.</li>
+                        <li><strong>Penyebaran Hoaks:</strong> Turut menyebarkan informasi bohong tanpa verifikasi (tabayyun).</li>
+                        <li><strong>Paparan Konten Haram:</strong> Pornografi, kekerasan, ajaran sesat yang merusak akidah.</li>
+                        <li><strong>Gangguan Tidur & Kesehatan:</strong> <em>Blue light</em> mengganggu ritme sirkadian, mata minus.</li>
+                        <li><strong>FOMO & Perbandingan Sosial:</strong> Merasa hidup sendiri tidak sebaik orang lain di medsos.</li>
+                        <li><strong>Penyalahgunaan Data Pribadi:</strong> Data pribadi dicuri untuk penipuan atau kejahatan.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- STUDI KASUS -->
+            <section id="kasus">
+                <h2>📋 Studi Kasus Nyata: Dua Sisi Mata Uang Digital</h2>
+
+                <div class="swot-box">
+                    <h4>🌟 Kasus Positif: "Remaja Penghafal Qur'an Konten Kreator"</h4>
+                    <p><strong>Profil:</strong> Ahmad (14 tahun), siswa SMP di Jawa Tengah, penghafal 10 juz Al-Qur'an.</p>
+                    <p><strong>Aksi:</strong> Membuat akun TikTok dan YouTube untuk membagikan video murottal, tafsir singkat, dan motivasi Islami. Dalam 6 bulan, akunnya diikuti 100.000+ remaja.</p>
+                    <p><strong>Dampak Positif:</strong></p>
+                    <ul>
+                        <li>Menginspirasi ribuan remaja untuk mulai menghafal Al-Qur'an</li>
+                        <li>Mendapat apresiasi dari ulama dan komunitas pendidikan</li>
+                        <li>Membuka peluang beasiswa dari lembaga Islam internasional</li>
+                        <li>Melatih keterampilan public speaking dan konten kreatif</li>
+                    </ul>
+                    <p><strong>Refleksi Islami:</strong> Ahmad menerapkan Q.S. Al-Qasas: 77 dengan <em>memanfaatkan dunia (media sosial) untuk akhirat</em>. Ia menjadikan gadget sebagai <em>wasilah dakwah</em>, bukan sekadar hiburan.</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>💔 Kasus Negatif: "Korban Cyberbullying yang Mengalami Depresi"</h4>
+                    <p><strong>Profil:</strong> Siti (13 tahun), siswa SMP di Jakarta, aktif di Instagram.</p>
+                    <p><strong>Masalah:</strong> Mengunggah foto diri, mendapat komentar jahat tentang fisiknya. Dibully berbulan-bulan, menarik diri dari pergaulan, nilai sekolah menurun, hingga harus konseling psikolog.</p>
+                    <p><strong>Dampak Negatif:</strong></p>
+                    <ul>
+                        <li>Trauma psikologis dan penurunan kepercayaan diri</li>
+                        <li>Penurunan prestasi akademik drastis</li>
+                        <li>Isolasi sosial di dunia nyata</li>
+                        <li>Berbahaya pada kesehatan mental jangka panjang</li>
+                    </ul>
+                    <p><strong>Refleksi Islami:</strong> Kasus ini mengingatkan kita pada larangan Q.S. Al-Hujurat: 11 tentang <em>tidak mengolok-olok kaum lain</em>. Media sosial tanpa etika menjadi medan "perang lisan/jari" yang merusak ukhuwah.</p>
+                </div>
+            </section>
+
+            <!-- ETIKA DIGITAL ISLAMI -->
+            <section id="etika">
+                <h2>🌐 10 Etika Digital Islami untuk Pelajar</h2>
+                <p>Berdasarkan nilai-nilai Al-Qur'an dan Hadis, berikut adalah panduan etika bermedia sosial yang harus dipegang oleh setiap muslim:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Etika Digital</th>
+                            <th>Dasar Dalil</th>
+                            <th>Implementasi Konkret</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Niat karena Allah</strong></td>
+                            <td>Hadis: "Sesungguhnya amal tergantung niat" (HR. Bukhari)</td>
+                            <td>Menggunakan medsos untuk mencari ridha Allah, bukan pujian</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Tabayyun (Verifikasi)</strong></td>
+                            <td>Q.S. Al-Hujurat: 6</td>
+                            <td>Cek kebenaran informasi sebelum share</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Menjaga Pandangan</strong></td>
+                            <td>Q.S. An-Nur: 30-31</td>
+                            <td>Install konten filter, hindari konten haram</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Berkata Baik atau Diam</strong></td>
+                            <td>Hadis: "Berkata baik atau diam" (HR. Bukhari)</td>
+                            <td>Tidak berkomentar jahat, tidak ikut nimbrung gibah</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Menjaga Privasi</strong></td>
+                            <td>Q.S. Al-Hujurat: 12 (larangan mencari aib)</td>
+                            <td>Tidak menyebarkan aib diri/orang lain, atur privasi akun</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Tidak Gibah & Namimah</strong></td>
+                            <td>Q.S. Al-Hujurat: 12 (seperti makan daging saudara)</td>
+                            <td>Tidak membicarakan keburukan orang di medsos</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Proporsional dalam Penggunaan</strong></td>
+                            <td>Q.S. Al-Isra: 29 (jangan terlalu ketat/longgar)</td>
+                            <td>Batasi screen time, prioritaskan ibadah & belajar</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>Menghargai Perbedaan</strong></td>
+                            <td>Q.S. Al-Hujurat: 13 (berbangsa-bangsa untuk saling mengenal)</td>
+                            <td>Tidak fanatik, terbuka pada perbedaan pendapat</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><strong>Produktif, Bukan Konsumtif</strong></td>
+                            <td>Hadis: "Dua nikmat: sehat & waktu luang" (HR. Bukhari)</td>
+                            <td>Membuat konten bermanfaat, bukan hanya scroll pasif</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><strong>Bertanggung Jawab</strong></td>
+                            <td>Q.S. Al-Isra: 36 (semua akan dimintai pertanggungjawaban)</td>
+                            <td>Setiap like, share, komentar akan dihisab di akhirat</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="swot-box">
+                    <h4>📱 Tips Praktis: Digital Detox untuk Pelajar</h4>
+                    <p>Untuk menjaga keseimbangan hidup, terapkan strategi <strong>Digital Detox</strong> berikut:</p>
+                    <ul>
+                        <li><strong>🌅 Pagi Tanpa HP:</strong> 1 jam pertama setelah bangun, fokus pada shalat Subuh, dzikir, dan sarapan.</li>
+                        <li><strong>📚 Belajar Tanpa Notifikasi:</strong> Aktifkan mode "Jangan Ganggu" saat belajar atau membaca Al-Qur'an.</li>
+                        <li><strong>🌙 Puasa Media Sosial:</strong> 1 hari per minggu (misal: Jumat) tanpa media sosial.</li>
+                        <li><strong>🍽️ Makan Tanpa Gadget:</strong> Nikmati makanan dan kebersamaan dengan keluarga.</li>
+                        <li><strong>🛏️ Tidur Tanpa Layar:</strong> Matikan HP 1 jam sebelum tidur untuk kualitas tidur yang lebih baik.</li>
+                        <li><strong>⏰ Batasi Screen Time:</strong> Gunakan fitur Screen Time (iOS) atau Digital Wellbeing (Android) untuk membatasi 2 jam/hari.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- IMPLEMENTASI -->
+            <section id="implementasi">
+                <h2>🚀 Implementasi: Menjadi <em>Digital Muslim</em> yang Bijak</h2>
+                <p>Setelah memahami dampak positif dan negatif, langkah selanjutnya adalah <strong>aksi nyata</strong>. Berikut adalah beberapa program yang dapat Anda lakukan:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Deskripsi</th>
+                            <th>Target</th>
+                            <th>Dasar Nilai Islam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Kampanye "Smart Muslim Online"</strong></td>
+                            <td>Membuat konten edukatif tentang etika digital Islami</td>
+                            <td>Remaja & orang tua</td>
+                            <td>Amar ma'ruf nahi munkar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Challenge "7 Hari Digital Detox"</strong></td>
+                            <td>Tantangan mengurangi screen time selama 7 hari</td>
+                            <td>Teman sebaya</td>
+                            <td>Hadis: "Dua nikmat yang banyak tertipu"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workshop Literasi Digital Islami</strong></td>
+                            <td>Mengajarkan cara mengenali hoaks, cyberbullying, dan konten berbahaya</td>
+                            <td>Siswa & guru</td>
+                            <td>Q.S. Al-Hujurat: 6 (Tabayyun)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Konten Kreator Islami</strong></td>
+                            <td>Membuat video/poster inspiratif tentang nilai-nilai Islam</td>
+                            <td>Publik digital</td>
+                            <td>Q.S. Al-Qasas: 77 (Dunia-Akhirat)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peer Support Anti-Cyberbullying</strong></td>
+                            <td>Mendukung korban bullying, melaporkan pelaku</td>
+                            <td>Siswa sekolah</td>
+                            <td>Q.S. Al-Hujurat: 11 (larangan mengolok-olok)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Deep Learning: Refleksi Pribadi</h4>
+                    <p>Ambil waktu 5 menit untuk merenungkan pertanyaan berikut:</p>
+                    <ul>
+                        <li>Berapa jam sehari Anda menggunakan gadget? Apakah itu produktif atau hanya hiburan?</li>
+                        <li>Konten apa yang paling sering Anda konsumsi? Apakah mendekatkan Anda pada Allah atau menjauhkan?</li>
+                        <li>Jika jejak digital Anda dilihat oleh Rasulullah ﷺ, apakah Anda bangga atau malu?</li>
+                        <li>Apa satu perubahan kecil yang bisa Anda lakukan hari ini untuk menjadi <em>Digital Muslim</em> yang lebih baik?</li>
+                    </ul>
+                    <p>Ingatlah, di era digital, <strong>setiap klik adalah pilihan, setiap share adalah amanah, dan setiap komentar akan dihisab</strong>.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>We Are Social & Hootsuite. (2025). <em>Digital 2025: Indonesia Report</em>. Diakses dari wearesocial.com.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Tafsir Al-Misbah: Pesan, Kesan, dan Keserasian Al-Qur'an (Vol. 8 & 15)</em>. Jakarta: Lentera Hati.</li>
+                    <li>Prasetyo, B. (2022). <em>Fikih Media Sosial: Panduan Etika Digital Islami</em>. Yogyakarta: Pustaka Ibnu Sina.</li>
+                    <li>Turkle, S. (2017). <em>Alone Together: Why We Expect More from Technology and Less from Each Other</em>. New York: Basic Books.</li>
+                    <li>Kominfo RI. (2024). <em>Laporan Status Literasi Digital Indonesia</em>. Jakarta: Kementerian Kominfo.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 7</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang dampak media sosial dan etika digital Islami. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 7 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="waktu">Rata-rata Waktu Penggunaan Gadget per Hari *</label>
+                        <input type="text" id="waktu" name="Waktu_Gadget" required placeholder="Contoh: 3 jam, 5 jam">
+                    </div>
+                    <div class="form-group">
+                        <label for="aplikasi">Aplikasi yang Paling Sering Digunakan *</label>
+                        <input type="text" id="aplikasi" name="Aplikasi_Utama" required placeholder="Contoh: TikTok, Instagram, WhatsApp">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Kaidah fikih yang menyatakan "menolak kerusakan didahulukan daripada mengambil manfaat" adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Al-umuru bi maqashidiha</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Darul mafasid muqaddamun 'ala jalbil mashalih</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Al-yaqinu la yuzalu bisy syak</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Al-masyaqqatu tajlibut taisir</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Dalam Q.S. Al-Isra/17:36, Allah melarang kita mengikuti sesuatu yang tidak kita ketahui. Ayat ini mengingatkan bahwa...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Pendengaran, penglihatan, dan hati akan diminta pertanggungjawaban</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Kita boleh mengikuti semua tren di media sosial</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Kita tidak perlu belajar</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Semua informasi di internet benar</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Hadis "Dua nikmat yang banyak manusia tertipu di dalamnya: kesehatan dan waktu luang" mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Menghabiskan waktu luang untuk scrolling media sosial</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Memanfaatkan waktu luang untuk hal yang bermanfaat dan produktif</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Mengabaikan kesehatan</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Bermalas-malasan sepanjang hari</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Salah satu dampak negatif media sosial yang berkaitan dengan kesehatan mental adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. FOMO (Fear of Missing Out) dan perbandingan sosial</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Meningkatnya kreativitas</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Memperluas wawasan</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Memudahkan silaturahmi</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Etika digital Islami yang mengajarkan kita untuk tidak menyebarkan aib orang lain didasarkan pada...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Q.S. Al-Hujurat: 12 (larangan mencari aib seperti makan daging saudara)</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Q.S. Al-Baqarah: 185 (puasa)</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Q.S. An-Nisa: 3 (poligami)</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Q.S. Al-Ikhlas: 1 (tauhid)</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan konsep <em>maslahat-mudharat</em> dalam fikih digital! Berikan 3 contoh konkret bagaimana media sosial bisa menjadi maslahat dan 3 contoh bagaimana bisa menjadi mudharat! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Lakukan analisis SWOT pribadi terhadap penggunaan media sosial Anda! Tuliskan minimal 1 Strength, 1 Weakness, 1 Opportunity, dan 1 Threat yang Anda rasakan dari kebiasaan digital Anda saat ini! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Buatlah komitmen pribadi "Digital Muslim Challenge" yang akan Anda lakukan dalam 1 minggu ke depan! Tuliskan minimal 5 aksi nyata yang akan Anda terapkan berdasarkan 10 Etika Digital Islami yang telah dipelajari! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="6.html" class="btn-nav">← Pertemuan 6: Fenomena Hoaks</a>
+                <a href="8.html" class="btn-nav">Pertemuan 8: UTS →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

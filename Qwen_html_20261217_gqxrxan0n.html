@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2: Menghafal Ayat dengan Tartil - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .tip-box {
+            background-color: #fff8e1;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 { margin-top: 0; color: #b36b00; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 1 | PERTEMUAN 2</p>
+            <h1>Menghafal Ayat tentang Melestarikan Alam dan Pedoman Hidup dengan Tartil</h1>
+            <p>Teknik <em>The Power of Two</em>, Q.S. An-Nisa/4:59, Q.S. An-Nahl/16:64, dan Hadis Pendukung</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Menghafal Al-Qur'an bukan sekadar aktivitas menghafal kata per kata, melainkan sebuah proses <strong>internalisasi nilai</strong> yang membentuk karakter dan cara pandang seorang muslim terhadap kehidupan. Pada pertemuan ini, kita akan menghayati ayat-ayat pilihan yang berkaitan dengan <em>pedoman hidup</em> dan <em>pelestarian alam</em> melalui teknik menghafal yang menyenangkan dan efektif.</p>
+                <p>Pendekatan <strong><em>The Power of Two</em></strong> (kekuatan berpasangan) akan digunakan untuk membangun semangat kolaborasi, saling menguatkan, dan menciptakan suasana menghafal yang <em>joyful</em> (menggembirakan). Melalui teknik ini, dua siswa saling berpasangan untuk saling mengoreksi, menguatkan hafalan, dan memotivasi satu sama lain.</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis yang Akan Dihafal</h2>
+                
+                <h3>1. Q.S. An-Nisa/4:59 (Ketaatan dan Pedoman Hidup)</h3>
+                <div class="arabic-text">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ ۖ فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا
+                </div>
+                <div class="translation">
+                    "Wahai orang-orang yang beriman! Taatilah Allah dan taatilah Rasul (Muhammad), dan Ulil Amri di antara kamu. Kemudian, jika kamu berbeda pendapat tentang sesuatu, maka kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (Sunnahnya), jika kamu beriman kepada Allah dan hari kemudian. Yang demikian itu, lebih utama dan lebih baik akibatnya."
+                </div>
+
+                <h3>2. Q.S. An-Nahl/16:64 (Fungsi Al-Qur'an & Rahmat bagi Alam)</h3>
+                <div class="arabic-text">
+                    وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ ۙ وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ
+                </div>
+                <div class="translation">
+                    "Dan Kami tidak menurunkan kepadamu Kitab (Al-Qur'an) ini, melainkan agar kamu dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan menjadi petunjuk dan rahmat bagi kaum yang beriman."
+                </div>
+
+                <h3>3. Hadis tentang Pelestarian Alam (Riwayat Bukhari & Muslim)</h3>
+                <div class="arabic-text">
+                    إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا، فَلْيَفْعَلْ
+                </div>
+                <div class="translation">
+                    "Jika hari kiamat akan terjadi, sedangkan di tangan salah seorang dari kalian ada bibit pohon kurma, maka jika ia mampu menanamnya sebelum kiamat terjadi, maka tanamlah." (HR. Ahmad)
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Mengapa Menghafal Ayat tentang Alam?</h4>
+                    <p>Al-Qur'an tidak hanya mengatur hubungan manusia dengan Allah (<em>habluminallah</em>), tetapi juga hubungan manusia dengan alam (<em>hablumin alam</em>). Menghafal ayat-ayat ini membantu kita mengingat bahwa <strong>melestarikan alam adalah bagian dari iman</strong>. Setiap kali kita membaca ayat tersebut, kita diingatkan untuk menjadi <em>khalifah</em> (pengelola) bumi yang bertanggung jawab.</p>
+                </div>
+            </section>
+
+            <!-- TEKNIK THE POWER OF TWO -->
+            <section id="teknik">
+                <h2>🤝 Teknik Menghafal: <em>The Power of Two</em></h2>
+                <p><em>The Power of Two</em> adalah strategi pembelajaran kooperatif sederhana namun sangat efektif. Prinsipnya: <strong>"Dua kepala lebih baik dari satu"</strong>. Dalam konteks menghafal Al-Qur'an, dua siswa berpasangan saling membantu dalam proses menghafal.</p>
+
+                <h3>Langkah-Langkah Praktis:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tahap</th>
+                            <th>Aktivitas Siswa A</th>
+                            <th>Aktivitas Siswa B</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Persiapan (5 menit)</strong></td>
+                            <td>Membaca ayat target dengan tartil, memahami arti per kata</td>
+                            <td>Membaca ayat target dengan tartil, memahami arti per kata</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Menghafal Mandiri (10 menit)</strong></td>
+                            <td>Menghafal potongan ayat (per 2-3 kata) secara berulang</td>
+                            <td>Menghafal potongan ayat (per 2-3 kata) secara berulang</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Saling Menguji (10 menit)</strong></td>
+                            <td>Membacakan ayat, Siswa B mengoreksi jika ada kesalahan</td>
+                            <td>Membacakan ayat, Siswa A mengoreksi jika ada kesalahan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Refleksi Bersama (5 menit)</strong></td>
+                            <td colspan="2" style="text-align:center;">Berdiskusi tentang kesulitan, saling memberi motivasi, dan menetapkan target hafalan berikutnya</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <h4>✨ Tips Menghafal Al-Qur'an yang Efektif</h4>
+                    <ul>
+                        <li><strong>Waktu Terbaik:</strong> Setelah Subuh atau sebelum tidur, saat pikiran masih segar.</li>
+                        <li><strong>Gunakan Mushaf yang Sama:</strong> Otak akan merekam posisi ayat secara visual.</li>
+                        <li><strong>Dengarkan Murottal:</strong> Perdengarkan ayat melalui aplikasi digital sebelum menghafal.</li>
+                        <li><strong>Pahami Artinya:</strong> Hafalan yang disertai pemahaman akan lebih melekat.</li>
+                        <li><strong>Ulangi (Tikrar):</strong> Ulangi satu ayat minimal 20 kali sebelum pindah ke ayat berikutnya.</li>
+                        <li><strong>Doa & Niat:</strong> Awali dengan niat karena Allah dan doa <em>"Rabbi zidni 'ilma"</em>.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PANDUAN MENGHAFAL PER AYAT -->
+            <section id="panduan">
+                <h2>📜 Panduan Menghafal Per Potongan Ayat</h2>
+                <p>Untuk memudahkan, ayat dibagi menjadi beberapa potongan (<em>bi al-ajza'</em>). Hafalkan satu per satu dengan tartil yang benar.</p>
+
+                <h3>Q.S. An-Nisa/4:59 (3 Potongan)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Potongan</th>
+                            <th>Teks Arab</th>
+                            <th>Arti Kata Kunci</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td style="font-family: 'Traditional Arabic'; font-size: 1.3rem; text-align: right;">يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ</td>
+                            <td>Wahai orang beriman, taatilah Allah, Rasul, dan Ulil Amri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td style="font-family: 'Traditional Arabic'; font-size: 1.3rem; text-align: right;">فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ</td>
+                            <td>Jika berselisih, kembalikan kepada Allah dan Rasul</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td style="font-family: 'Traditional Arabic'; font-size: 1.3rem; text-align: right;">إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا</td>
+                            <td>Jika beriman kepada Allah & hari akhir; itu lebih baik</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Q.S. An-Nahl/16:64 (2 Potongan)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Potongan</th>
+                            <th>Teks Arab</th>
+                            <th>Arti Kata Kunci</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td style="font-family: 'Traditional Arabic'; font-size: 1.3rem; text-align: right;">وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ</td>
+                            <td>Tidak Kami turunkan Al-Qur'an kecuali untuk menjelaskan perselisihan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td style="font-family: 'Traditional Arabic'; font-size: 1.3rem; text-align: right;">وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ</td>
+                            <td>Sebagai petunjuk dan rahmat bagi orang beriman</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- KONTEKSUALISASI: PELESTARIAN ALAM -->
+            <section id="kontekstual">
+                <h2>🌿 Implementasi: Pelestarian Alam sebagai Bagian dari Iman</h2>
+                <p>Menghafal ayat tentang pedoman hidup harus diikuti dengan <strong>aksi nyata</strong>. Berikut adalah contoh konkret implementasi nilai Q.S. An-Nahl/16:64 (Al-Qur'an sebagai rahmat) dalam pelestarian alam:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nilai dari Ayat</th>
+                            <th>Aksi Nyata di Sekolah/Rumah</th>
+                            <th>Profil Pelajar Pancasila</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Al-Qur'an sebagai <em>Rahmat</em></td>
+                            <td>Mengikuti program <em>go-green</em> sekolah, membawa botol minum sendiri</td>
+                            <td>Berakhlak Mulia (kepada alam)</td>
+                        </tr>
+                        <tr>
+                            <td>Ketaatan kepada Ulil Amri</td>
+                            <td>Menaati tata tertib kebersihan dan pengelolaan sampah di sekolah</td>
+                            <td>Bergotong Royong</td>
+                        </tr>
+                        <tr>
+                            <td>Menjelaskan perselisihan</td>
+                            <td>Mengedukasi teman tentang bahaya hoaks lingkungan (misal: isu palsu tentang iklim)</td>
+                            <td>Bernalar Kritis</td>
+                        </tr>
+                        <tr>
+                            <td>Menanam pohon (Hadis)</td>
+                            <td>Ikut kegiatan penghijauan, merawat tanaman di rumah</td>
+                            <td>Mandiri & Kreatif</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>🌍 Deep Learning: Refleksi Ekologis</h4>
+                    <p>Bayangkan jika setiap muslim di dunia mengamalkan Q.S. An-Nahl/16:64 dengan sungguh-sungguh, maka bumi akan menjadi tempat yang penuh rahmat. Kerusakan lingkungan, polusi, dan pemanasan global dapat dikurangi karena setiap individu merasa bertanggung jawab sebagai <em>khalifah</em>. Inilah makna <strong>"rahmatan lil 'alamin"</strong> yang nyata.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Al-Qaththani, S. (2019). <em>Taysir at-Tahfiz: Metode Mudah Menghafal Al-Qur'an</em>. Jakarta: Pustaka Al-Kautsar.</li>
+                    <li>Nasr, S. H. (2020). <em>Islam and the Environmental Crisis: A Spiritual Perspective</em>. Jakarta: Mizan.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Wawasan Al-Qur'an tentang Lingkungan</em>. Jakarta: Lentera Hati.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 2</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman dan komitmen Anda terhadap hafalan ayat dan implementasinya. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 2 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="pasangan">Nama Pasangan Hafalan (The Power of Two) *</label>
+                        <input type="text" id="pasangan" name="Pasangan_Hafalan" required placeholder="Nama teman yang menjadi pasangan menghafal">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Teknik menghafal <em>The Power of Two</em> menekankan pada...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Menghafal sendiri tanpa bantuan</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Kolaborasi dua siswa yang saling mengoreksi dan memotivasi</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Menghafal dalam kelompok besar</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Menghafal dengan mendengarkan murottal saja</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Dalam Q.S. An-Nahl/16:64, Al-Qur'an diturunkan sebagai petunjuk dan...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Azab</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Rahmat</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Peringatan saja</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Kisah masa lalu</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Hadis "Jika hari kiamat akan terjadi, sedangkan di tangan salah seorang dari kalian ada bibit pohon kurma..." mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Menunggu kepastian kiamat</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Tetap berbuat baik (menanam) meski situasi sulit</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Menjual bibit pohon</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Mengabaikan dunia</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Waktu terbaik untuk menghafal Al-Qur'an menurut para ulama adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Setelah makan siang</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Setelah Subuh atau sebelum tidur</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Saat bermain</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Kapan saja tanpa aturan</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Salah satu implementasi Q.S. An-Nahl/16:64 dalam pelestarian alam di sekolah adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Membuang sampah sembarangan</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Mengikuti program go-green dan membawa botol minum sendiri</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Menggunakan kertas sebanyak-banyaknya</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Mengabaikan kebersihan lingkungan</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan langkah-langkah teknik <em>The Power of Two</em> dalam menghafal Al-Qur'an! Mengapa teknik ini efektif bagi pelajar? *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Tuliskan Q.S. An-Nahl/16:64 ayat 1 (potongan pertama) dalam tulisan Arab, beserta artinya! Bagaimana hubungan ayat ini dengan pelestarian alam? *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Buatlah komitmen pribadi Anda! Tuliskan 3 (tiga) aksi nyata yang akan Anda lakukan dalam 1 minggu ke depan untuk melestarikan alam, berdasarkan semangat Q.S. An-Nahl/16:64 dan Hadis tentang menanam pohon! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="1.html" class="btn-nav">← Pertemuan 1: Alif Lam</a>
+                <a href="3.html" class="btn-nav">Pertemuan 3: Kandungan Ayat →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

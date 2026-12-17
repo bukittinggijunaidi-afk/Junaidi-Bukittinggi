@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 5: Aksi Nyata Pelestarian Alam - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        .action-box {
+            background-color: #fff3e0;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .action-box h4 { margin-top: 0; color: #b36b00; }
+
+        .case-box {
+            background-color: #fce4ec;
+            border-left: 5px solid #c62828;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .case-box h4 { margin-top: 0; color: #c62828; }
+
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 2 | PERTEMUAN 5</p>
+            <h1>Aksi Nyata Pelestarian Alam dan Lingkungan Berbasis Q.S. An-Nahl/16:64</h1>
+            <p>Studi Kasus, Pengamatan Lapangan, dan Implementasi Konsep <em>Khalifah fil Ardh</em></p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Pada pertemuan sebelumnya, Anda telah merumuskan program-program inspiratif berbasis nilai Islam. Kini saatnya untuk <strong>bergerak ke lapangan</strong> dan melakukan pengamatan langsung terhadap kondisi lingkungan sekitar, lalu merumuskan <em>aksi nyata</em> yang dapat memberikan dampak nyata.</p>
+                <p>Pertemuan ini menggunakan pendekatan <strong>Studi Kasus & Field Observation</strong> (pengamatan lapangan). Anda akan diajak untuk menjadi <em>khalifah fil ardh</em> (pemimpin/pengelola di muka bumi) yang bertanggung jawab atas kelestarian alam, sebagaimana diamanahkan dalam Q.S. An-Nahl/16:64 bahwa Al-Qur'an diturunkan sebagai <em>rahmat</em> (kasih sayang) bagi seluruh alam.</p>
+                <p>Ingatlah sabda Rasulullah ﷺ: <em>"Barangsiapa yang menghidupkan bumi yang mati, maka itu menjadi sedekah baginya."</em> (HR. Tirmidzi). Setiap langkah kecil Anda dalam melestarikan alam adalah ibadah.</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Hadis tentang Pelestarian Alam</h2>
+                
+                <h3>1. Q.S. An-Nahl/16:64 (Al-Qur'an sebagai Rahmat)</h3>
+                <div class="arabic-text">
+                    وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ ۙ وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ
+                </div>
+                <div class="translation">
+                    "Dan Kami tidak menurunkan kepadamu Kitab (Al-Qur'an) ini, melainkan agar kamu dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan menjadi <span class="highlight">petunjuk</span> dan <span class="highlight">rahmat</span> bagi kaum yang beriman."
+                </div>
+
+                <h3>2. Q.S. Ar-Rum/30:41-42 (Peringatan Kerusakan Alam)</h3>
+                <div class="arabic-text">
+                    ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُمْ بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ ۝ قُلْ سِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الَّذِينَ مِنْ قَبْلُ
+                </div>
+                <div class="translation">
+                    "Telah tampakak <span class="highlight">kerusakan di darat dan di laut</span> disebabkan karena perbuatan tangan manusia; Allah menghendaki agar mereka merasakan sebagian dari (akibat) perbuatan mereka, agar mereka kembali (ke jalan yang benar). Katakanlah (Muhammad), 'Berjalanlah di muka bumi, lalu perhatikanlah bagaimana kesudahan orang-orang terdahulu.'"
+                </div>
+
+                <h3>3. Hadis tentang Kebersihan dan Lingkungan</h3>
+                <div class="arabic-text">
+                    إِيَّاكُمْ وَاللَّعَّانَيْنِ: مَنْ يَتَخَلَّى فِي طَرِيقِ النَّاسِ أَوْ فِي ظِلِّهِمْ
+                </div>
+                <div class="translation">
+                    "Hati-hatilah terhadap dua perbuatan yang mendatangkan laknat: buang hajat di jalan tempat orang lewat atau di tempat mereka berteduh." (HR. Muslim)
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Konsep <em>Khalifah fil Ardh</em> (Q.S. Al-Baqarah: 30)</h4>
+                    <p>Allah SWT menempatkan manusia sebagai <em>khalifah</em> (wakil/pengelola) di bumi. Ini bukan berarti manusia boleh mengeksploitasi alam semaunya, melainkan <strong>bertanggung jawab</strong> untuk menjaga, memelihara, dan melestarikannya. Pelestarian alam adalah <strong>manifestasi iman</strong> dan bentuk syukur kepada Allah atas nikmat ciptaan-Nya.</p>
+                </div>
+            </section>
+
+            <!-- ANALISIS KERUSAKAN DAN SOLUSI -->
+            <section id="analisis">
+                <h2>🧠 Analisis Kerusakan Lingkungan dan Solusi Islami</h2>
+                <p>Berdasarkan Q.S. Ar-Rum/30:41, kerusakan alam (<em>fasad</em>) terjadi karena <strong>"perbuatan tangan manusia"</strong>. Berikut adalah pemetaan masalah lingkungan dan solusi berbasis nilai Islam:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Kerusakan</th>
+                            <th>Penyebab Utama</th>
+                            <th>Dampak</th>
+                            <th>Solusi Islami</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pencemaran Udara</strong></td>
+                            <td>Emisi kendaraan, pembakaran sampah, industri</td>
+                            <td>ISPA, pemanasan global, hujan asam</td>
+                            <td>Menanam pohon (hadis), mengurangi emisi, bersepeda</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pencemaran Air</strong></td>
+                            <td>Limbah rumah tangga, industri, sampah plastik</td>
+                            <td>Krisis air bersih, penyakit, ekosistem rusak</td>
+                            <td>Hemat air (wudhu secukupnya), tidak buang sampah di sungai</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sampah Plastik</strong></td>
+                            <td>Konsumsi berlebihan, kurang daur ulang</td>
+                            <td>Pencemaran laut, tanah, membahayakan hewan</td>
+                            <td>Gerakan <em>go-green</em>, bawa botol sendiri, pilah sampah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deforestasi</strong></td>
+                            <td>Penebangan liar, alih fungsi lahan</td>
+                            <td>Banjir, longsor, hilangnya biodiversitas</td>
+                            <td>Reboisasi, penghijauan, peduli terhadap pohon</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pemanasan Global</strong></td>
+                            <td>Efek rumah kaca, emisi karbon</td>
+                            <td>Perubahan iklim, naiknya permukaan laut</td>
+                            <td>Hemat energi, kurangi <em>carbon footprint</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="case-box">
+                    <h4>📋 Studi Kasus: Sungai Citarum - "Sungai Paling Tercemar di Dunia"</h4>
+                    <p>Sungai Citarum di Jawa Barat pernah dinobatkan sebagai salah satu sungai paling tercemar di dunia akibat limbah industri dan sampah rumah tangga. Ribuan ton sampah dibuang setiap hari, merusak ekosistem dan membahayakan kesehatan jutaan warga.</p>
+                    <p><strong>Refleksi Islami:</strong> Kondisi ini adalah bentuk nyata dari <em>"fasad fil barri wal bahri"</em> (kerusakan di darat dan laut) yang disebutkan dalam Q.S. Ar-Rum: 41. Solusinya bukan hanya teknis, tetapi juga <strong>spiritual</strong> — mengembalikan kesadaran bahwa menjaga alam adalah amanah Allah.</p>
+                    <p><strong>Aksi Nyata yang Dapat Diadopsi:</strong> Gerakan "Citarum Harum", kampanye anti-sampah plastik, program edukasi ke sekolah-sekolah, dan revitalisasi berbasis komunitas.</p>
+                </div>
+            </section>
+
+            <!-- PANDUAN PENGAMATAN LAPANGAN -->
+            <section id="pengamatan">
+                <h2>🔍 Panduan Pengamatan Lapangan (<em>Field Observation</em>)</h2>
+                <p>Sebagai bagian dari pembelajaran mendalam (<em>Deep Learning</em>), Anda diminta untuk melakukan pengamatan langsung terhadap kondisi lingkungan di sekitar sekolah atau rumah. Gunakan panduan berikut:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tahap</th>
+                            <th>Aktivitas</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Persiapan</strong></td>
+                            <td>Menentukan lokasi pengamatan, menyiapkan alat (kamera, catatan, checklist)</td>
+                            <td>Rencana pengamatan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Observasi</strong></td>
+                            <td>Mengamati kondisi lingkungan: sampah, polusi, penghijauan, pengelolaan air</td>
+                            <td>Data lapangan (foto, catatan, wawancara)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Identifikasi Masalah</strong></td>
+                            <td>Menemukan masalah lingkungan utama di lokasi tersebut</td>
+                            <td>Daftar masalah yang ditemukan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Analisis</strong></td>
+                            <td>Menganalisis penyebab dan dampak dari masalah tersebut</td>
+                            <td>Laporan analisis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Perumusan Solusi</strong></td>
+                            <td>Merumuskan aksi nyata berbasis nilai Islam</td>
+                            <td>Proposal aksi nyata</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Presentasi</strong></td>
+                            <td>Mempresentasikan hasil pengamatan dan solusi kepada kelas</td>
+                            <td>Infografis atau video presentasi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="action-box">
+                    <h4>🌱 Checklist Aksi Nyata Pelestarian Alam</h4>
+                    <p>Berikut adalah aksi-aksi nyata yang dapat Anda lakukan sebagai wujud implementasi Q.S. An-Nahl/16:64:</p>
+                    <ul>
+                        <li>✅ Membawa botol minum sendiri (mengurangi sampah plastik)</li>
+                        <li>✅ Memilah sampah organik dan anorganik di rumah/sekolah</li>
+                        <li>✅ Menghemat air saat wudhu (teknik <em>mutlaq</em> secukupnya)</li>
+                        <li>✅ Menghemat listrik (matikan lampu/AC saat tidak digunakan)</li>
+                        <li>✅ Menanam minimal 1 pohon/bunga di rumah</li>
+                        <li>✅ Mengurangi penggunaan kantong plastik saat berbelanja</li>
+                        <li>✅ Mengikuti kegiatan kerja bakti lingkungan</li>
+                        <li>✅ Mengedukasi teman/keluarga tentang pentingnya menjaga alam</li>
+                        <li>✅ Tidak membuang sampah sembarangan (sesuai hadis)</li>
+                        <li>✅ Menggunakan transportasi ramah lingkungan (bersepeda/jalan kaki)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- GREEN ACTION PLAN -->
+            <section id="green-action">
+                <h2>🌿 Panduan Menyusun <em>Green Action Plan</em></h2>
+                <p>Setelah melakukan pengamatan lapangan, Anda diminta untuk menyusun <strong>Green Action Plan</strong> (Rencana Aksi Hijau) yang konkret dan terukur. Gunakan kerangka berikut:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Komponen</th>
+                            <th>Penjelasan</th>
+                            <th>Contoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nama Aksi</strong></td>
+                            <td>Nama program yang menarik dan inspiratif</td>
+                            <td>"Gerakan 1 Siswa 1 Pohon"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dasar Dalil</strong></td>
+                            <td>Ayat/hadis yang menjadi landasan</td>
+                            <td>Q.S. An-Nahl: 64 & Hadis tentang menanam pohon</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Masalah yang Diatasi</strong></td>
+                            <td>Identifikasi masalah dari hasil pengamatan</td>
+                            <td>Kurangnya penghijauan di halaman sekolah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tujuan</strong></td>
+                            <td>Apa yang ingin dicapai</td>
+                            <td>Menanam 50 pohon di lingkungan sekolah dalam 1 bulan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Langkah-Langkah</strong></td>
+                            <td>Aksi konkret yang akan dilakukan</td>
+                            <td>1. Survei lokasi, 2. Penggalangan bibit, 3. Penanaman, 4. Perawatan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Timeline</strong></td>
+                            <td>Jadwal pelaksanaan</td>
+                            <td>Minggu 1-2: persiapan, Minggu 3: penanaman, Minggu 4: perawatan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Indikator Keberhasilan</strong></td>
+                            <td>Cara mengukur keberhasilan</td>
+                            <td>50 pohon tertanam dan 80% masih hidup setelah 1 bulan</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Deep Learning: Refleksi Ekologis-Spiritual</h4>
+                    <p>Setiap kali Anda menanam pohon, menghemat air, atau memilah sampah, ingatlah bahwa itu adalah <strong>ibadah</strong>. Rasulullah ﷺ bersabda: <em>"Tidaklah seorang muslim menanam pohon atau menabur benih, lalu dimakan oleh burung, manusia, atau hewan, melainkan itu menjadi sedekah baginya."</em> (HR. Bukhari & Muslim)</p>
+                    <p>Inilah makna <em>rahmatan lil 'alamin</em> yang nyata — Islam tidak hanya mengatur hubungan manusia dengan Allah, tetapi juga dengan seluruh makhluk ciptaan-Nya.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Nasr, S. H. (2020). <em>Islam and the Environmental Crisis: A Spiritual Perspective</em>. Jakarta: Mizan.</li>
+                    <li>Shihab, M. Quraish. (2018). <em>Wawasan Al-Qur'an tentang Lingkungan</em>. Jakarta: Lentera Hati.</li>
+                    <li>Izzi Dien, M. O. (2019). <em>The Environment and Islam: Towards a Comprehensive Islamic Environmental Ethic</em>. Cambridge: Cambridge University Press.</li>
+                    <li>Program Lingkungan Hidup PBB (UNEP). (2023). <em>Global Environment Outlook: Healthy Planet, Healthy People</em>.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 5</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang pelestarian alam dan kemampuan merumuskan aksi nyata. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 5 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="lokasi">Lokasi Pengamatan Lapangan *</label>
+                        <input type="text" id="lokasi" name="Lokasi_Pengamatan" required placeholder="Contoh: Halaman sekolah, sungai dekat rumah, taman kota">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Berdasarkan Q.S. Ar-Rum/30:41, kerusakan di darat dan laut terjadi disebabkan oleh...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Bencana alam yang tidak dapat dicegah</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Perbuatan tangan manusia</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Kehendak Allah semata</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Faktor cuaca ekstrem</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Konsep <em>khalifah fil ardh</em> dalam Q.S. Al-Baqarah: 30 mengajarkan manusia untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Mengeksploitasi alam semaunya</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Menjaga, memelihara, dan melestarikan alam</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Mengabaikan dunia dan fokus ibadah</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Menaklukkan alam dengan teknologi</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Hadis "Barangsiapa yang menghidupkan bumi yang mati, maka itu menjadi..." mengajarkan kita untuk...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Membangun gedung mewah</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Menanam pohon dan melestarikan alam sebagai sedekah</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Menjual tanah dengan harga tinggi</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Mengubah fungsi lahan pertanian</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Salah satu aksi nyata pelestarian alam yang sesuai dengan nilai Islam adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Membuang sampah di sungai</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Menghemat air saat wudhu dan memilah sampah</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Menggunakan kantong plastik sebanyak-banyaknya</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Menyalakan lampu sepanjang malam</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Studi kasus Sungai Citarum mengajarkan kita bahwa...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. Kerusakan lingkungan hanya masalah teknis</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. Solusi kerusakan lingkungan memerlukan pendekatan spiritual dan kesadaran bahwa menjaga alam adalah amanah</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. Sungai tidak perlu dilestarikan</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. Limbah industri tidak berbahaya</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Jelaskan konsep <em>khalifah fil ardh</em> dan hubungannya dengan pelestarian alam! Berikan 3 contoh konkret bagaimana Anda dapat menjadi khalifah yang bertanggung jawab di lingkungan sekolah! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Berdasarkan hasil pengamatan lapangan yang Anda lakukan, identifikasi 1 (satu) masalah lingkungan utama di lokasi tersebut! Analisis penyebab dan dampaknya, lalu rumuskan solusi berbasis nilai Islam! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Susunlah sebuah <em>Green Action Plan</em> (Rencana Aksi Hijau) yang akan Anda lakukan dalam 1 bulan ke depan! Gunakan kerangka yang telah dipelajari (Nama Aksi, Dasar Dalil, Masalah, Tujuan, Langkah, Timeline, Indikator Keberhasilan)! *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="4.html" class="btn-nav">← Pertemuan 4: Aplikasi Nilai</a>
+                <a href="6.html" class="btn-nav">Pertemuan 6: Studi Kasus Hoaks →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1: Alif Lam Syamsiyah & Qamariyah - BUAT BUKU ANDA</title>
+    <style>
+        :root {
+            --primary-color: #2c5e2e;
+            --secondary-color: #f4a261;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        /* Navigasi */
+        nav {
+            background-color: #1a3c1b;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: var(--secondary-color); }
+
+        /* Kontainer Utama */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header Bab */
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .chapter-header h1 { color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .chapter-header p { font-size: 1.1rem; color: #555; font-style: italic; }
+
+        /* Tipografi Materi */
+        h2 { color: var(--primary-color); border-left: 5px solid var(--secondary-color); padding-left: 15px; margin-top: 2.5rem; }
+        h3 { color: #444; margin-top: 1.5rem; }
+        
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-color);
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 2.2;
+            margin: 1rem 0;
+        }
+        .translation {
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; font-weight: bold; }
+
+        /* Tabel */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+        table, th, td { border: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+
+        /* Kotak Informasi */
+        .info-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 { margin-top: 0; color: var(--primary-color); }
+
+        /* Bagian Uji Formatif */
+        .test-section {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .test-section h2 { text-align: center; border: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box; /* Penting agar padding tidak merusak lebar */
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .question-block {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question-block p { font-weight: bold; margin-top: 0; }
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1a3c1b; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-nav {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background-color: var(--primary-color); color: white; }
+
+        footer {
+            background-color: #1a3c1b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        /* Responsif */
+        @media (max-width: 600px) {
+            .arabic-text { font-size: 1.4rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="index.html#toc">📚 Daftar Isi</a>
+        <a href="index.html#author">👤 Penulis</a>
+        <a href="index.html">📧 Respon Pembaca</a>
+    </nav>
+
+    <div class="container">
+        <header class="chapter-header">
+            <p>BAB 1 | PERTEMUAN 1</p>
+            <h1>Membaca dan Mengidentifikasi Hukum Alif Lam Syamsiyah dan Qamariyah</h1>
+            <p>Kajian Mendalam Q.S. An-Nisa/4:59 dan Q.S. An-Nahl/16:64 sebagai Pedoman Hidup</p>
+        </header>
+
+        <main>
+            <!-- PENDAHULUAN -->
+            <section id="pendahuluan">
+                <h2>📖 Pendahuluan</h2>
+                <p>Al-Qur'an adalah pedoman hidup umat Islam yang diturunkan dengan bahasa Arab yang mukjizat. Untuk membacanya dengan benar dan indah, kita perlu mempelajari ilmu <strong>Tajwid</strong>. Salah satu hukum tajwid fundamental yang sering muncul dalam setiap halaman Al-Qur'an adalah hukum bacaan <strong>Alif Lam (ال)</strong>. </p>
+                <p>Pertemuan ini akan memandu Anda untuk tidak hanya menghafal aturan, tetapi juga <em>memahami</em> dan <em>mengidentifikasi</em> penerapannya secara langsung pada Q.S. An-Nisa/4:59 (tentang ketaatan) dan Q.S. An-Nahl/16:64 (tentang fungsi Al-Qur'an sebagai penjelas segala sesuatu dan rahmat).</p>
+            </section>
+
+            <!-- DALIL NAQLI -->
+            <section id="dalil">
+                <h2>🕌 Dalil Al-Qur'an dan Terjemahan</h2>
+                
+                <h3>1. Q.S. An-Nisa/4:59 (Tentang Ketaatan)</h3>
+                <div class="arabic-text">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ ۖ فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا
+                </div>
+                <div class="translation">
+                    "Wahai orang-orang yang beriman! Taatilah Allah dan taatilah Rasul (Muhammad), dan <span class="highlight">Ulil Amri</span> (pemegang kekuasaan) di antara kamu. Kemudian, jika kamu berbeda pendapat tentang sesuatu, maka kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (Sunnahnya), jika kamu beriman kepada Allah dan hari kemudian. Yang demikian itu, lebih utama (bagimu) dan lebih baik akibatnya."
+                </div>
+
+                <h3>2. Q.S. An-Nahl/16:64 (Tentang Fungsi Al-Qur'an)</h3>
+                <div class="arabic-text">
+                    وَمَا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوا فِيهِ ۙ وَهُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ
+                </div>
+                <div class="translation">
+                    "Dan Kami tidak menurunkan kepadamu (Muhammad) Kitab (Al-Qur'an) ini, melainkan agar kamu dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan menjadi petunjuk dan rahmat bagi kaum yang beriman."
+                </div>
+            </section>
+
+            <!-- TEORI DAN KONSEP KUNCI -->
+            <section id="teori">
+                <h2>🧠 Teori dan Konsep Kunci: Hukum Alif Lam</h2>
+                <p>Dalam ilmu tajwid, Alif Lam (ال) yang bertemu dengan huruf hijaiyah terbagi menjadi dua jenis berdasarkan cara membacanya, yaitu <strong>Idgham</strong> (melebur) dan <strong>Izhar</strong> (jelas). Pemahaman ini penting agar bacaan kita fasih dan makna ayat tidak berubah.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek Pembeda</th>
+                            <th>Alif Lam Syamsiyah (الشمسية)</th>
+                            <th>Alif Lam Qamariyah (القمرية)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Arti Nama</strong></td>
+                            <td>Lam Matahari</td>
+                            <td>Lam Bulan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hukum Bacaan</strong></td>
+                            <td><em>Idgham</em> (Melebur). Huruf Lam tidak dibaca, melainkan melebur ke huruf berikutnya dengan disertai <em>tasydid</em> (tekanan).</td>
+                            <td><em>Izhar</em> (Jelas). Huruf Lam dibaca jelas dan terang, tidak melebur ke huruf berikutnya.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jumlah Huruf</strong></td>
+                            <td>14 Huruf: ت ث د ذ ر ز س ش ص ض ط ظ ل ن</td>
+                            <td>14 Huruf: ا ب ج ح خ ع غ ف ق ك م هـ و ي</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contoh dalam Ayat</strong></td>
+                            <td>الرَّسُولَ (Ar-Rasuul) - Lam melebur ke Ra<br>الشَّيْءِ (Asy-Syai') - Lam melebur ke Syin</td>
+                            <td>الْكِتَابَ (Al-Kitaab) - Lam dibaca jelas<br>الْيَوْمِ (Al-Yaum) - Lam dibaca jelas</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Contoh Konkret dalam Kehidupan Sehari-hari (Deep Learning)</h4>
+                    <p>Mengapa kita harus teliti membaca Alif Lam? Bayangkan dalam era digital saat ini, banyak informasi (berita) yang beredar. Seperti halnya kita tidak boleh "meleburkan" atau mengabaikan aturan bacaan Al-Qur'an, kita juga tidak boleh menelan mentah-mentah informasi (hoaks). Q.S. An-Nisa: 59 mengajarkan kita untuk <strong>verifikasi</strong> ("kembalikan kepada Allah dan Rasul"), yang merupakan bentuk <em>critical thinking</em> (bernalar kritis) dalam Profil Pelajar Pancasila.</p>
+                </div>
+            </section>
+
+            <!-- REFERENSI -->
+            <section id="referensi">
+                <h2>📚 Referensi Pendukung</h2>
+                <ul>
+                    <li>Kementerian Agama RI. (2024). <em>Pendidikan Agama Islam dan Budi Pekerti Kelas VII</em>. Jakarta: Kemendikbudristek.</li>
+                    <li>Anwar, M. (2020). <em>Ilmu Tajwid: Teori dan Praktik Membaca Al-Qur'an</em>. Bandung: Pustaka Islamika.</li>
+                    <li>Quraish Shihab, M. (2018). <em>Tafsir Al-Misbah: Pesan, Kesan, dan Keserasian Al-Qur'an (Vol. 3 & 14)</em>. Jakarta: Lentera Hati.</li>
+                </ul>
+            </section>
+
+            <!-- UJI FORMATIF -->
+            <section id="uji-formatif" class="test-section">
+                <h2>📋 Uji Formatif Pertemuan 1</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    Kerjakan soal di bawah ini untuk mengukur pemahaman Anda tentang hukum Alif Lam dan kandungan ayat. <br>
+                    <small><em>Hasil jawaban Anda akan dikirimkan secara otomatis kepada guru/pengajar untuk evaluasi.</em></small>
+                </p>
+
+                <!-- FormSubmit Configuration -->
+                <!-- _subject: Mengatur subjek email agar rapi -->
+                <!-- _template: table (membuat email yang masuk berformat tabel yang rapi) -->
+                <form action="https://formsubmit.co/bukittinngijunaidi@gmail.com" method="POST" id="formatifForm" onsubmit="return validateForm()">
+                    
+                    <!-- Konfigurasi FormSubmit -->
+                    <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 1 - BUAT BUKU ANDA">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <!-- Redirect setelah submit (opsional, bisa diarahkan ke halaman terima kasih atau reload) -->
+                    <input type="hidden" name="_next" value="https://formsubmit.co/el/success"> 
+
+                    <h3>📝 A. Data Peserta Didik</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input type="text" id="nama" name="Nama_Lengkap" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas / Fase *</label>
+                            <select id="kelas" name="Kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="VII-A">VII-A</option>
+                                <option value="VII-B">VII-B</option>
+                                <option value="VII-C">VII-C</option>
+                                <option value="VII-D">VII-D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Asal Sekolah *</label>
+                        <input type="text" id="sekolah" name="Asal_Sekolah" required placeholder="Contoh: SMP IT ABI Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pengerjaan *</label>
+                        <input type="date" id="tanggal" name="Tanggal" required>
+                    </div>
+
+                    <h3>📋 B. Pilihan Ganda (Pilih satu jawaban yang paling tepat)</h3>
+                    
+                    <div class="question-block">
+                        <p>1. Hukum bacaan yang terjadi ketika Alif Lam (ال) bertemu dengan huruf Syamsiyah adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_1" value="A" required> A. Izhar Qamariyah (Lam dibaca jelas)</label>
+                            <label><input type="radio" name="PG_1" value="B"> B. Idgham Syamsiyah (Lam melebur dengan tasydid)</label>
+                            <label><input type="radio" name="PG_1" value="C"> C. Ikhfa Haqiqi</label>
+                            <label><input type="radio" name="PG_1" value="D"> D. Qalqalah Sughra</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>2. Perhatikan potongan ayat: <span class="arabic-text" style="font-size: 1.2rem; display: inline; background: none; padding: 0;">الرَّسُولَ</span> (Ar-Rasuul). Huruf Lam pada kata tersebut bertemu dengan huruf Ra (ر). Maka hukum bacaannya adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_2" value="A" required> A. Alif Lam Qamariyah</label>
+                            <label><input type="radio" name="PG_2" value="B"> B. Alif Lam Syamsiyah</label>
+                            <label><input type="radio" name="PG_2" value="C"> C. Mad Thabi'i</label>
+                            <label><input type="radio" name="PG_2" value="D"> D. Ghunnah</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>3. Berdasarkan Q.S. An-Nisa/4:59, jika kita mengalami perbedaan pendapat (tanaza'tum), kita diperintahkan untuk mengembalikannya kepada...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_3" value="A" required> A. Pendapat mayoritas teman</label>
+                            <label><input type="radio" name="PG_3" value="B"> B. Perasaan dan hati nurani sendiri</label>
+                            <label><input type="radio" name="PG_3" value="C"> C. Allah (Al-Qur'an) dan Rasul (Hadis)</label>
+                            <label><input type="radio" name="PG_3" value="D"> D. Pemimpin adat setempat saja</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>4. Dalam Q.S. An-Nahl/16:64, Al-Qur'an diturunkan sebagai "Hudan wa Rahmah". Arti dari "Hudan" adalah...</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_4" value="A" required> A. Azab yang pedih</label>
+                            <label><input type="radio" name="PG_4" value="B"> B. Petunjuk</label>
+                            <label><input type="radio" name="PG_4" value="C"> C. Kisah masa lalu</label>
+                            <label><input type="radio" name="PG_4" value="D"> D. Hukum duniawi</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p>5. Manakah di bawah ini yang merupakan contoh kata dengan Alif Lam Qamariyah?</p>
+                        <div class="options">
+                            <label><input type="radio" name="PG_5" value="A" required> A. النَّاسِ (An-Naas)</label>
+                            <label><input type="radio" name="PG_5" value="B"> B. السَّمِيعُ (As-Samii')</label>
+                            <label><input type="radio" name="PG_5" value="C"> C. الْكِتَابِ (Al-Kitaab)</label>
+                            <label><input type="radio" name="PG_5" value="D"> D. التَّوَّابُ (At-Tawwaab)</label>
+                        </div>
+                    </div>
+
+                    <h3>✍️ C. Uraian (Essay)</h3>
+                    <p style="color: #666; font-size: 0.9rem;"><em>Jawablah dengan singkat, jelas, dan menggunakan bahasa sendiri.</em></p>
+
+                    <div class="question-block">
+                        <label for="essay1">1. Sebutkan 3 (tiga) contoh kata dari Q.S. An-Nahl/16:64 yang mengandung hukum bacaan Alif Lam Qamariyah, dan jelaskan cara membacanya! *</label>
+                        <textarea id="essay1" name="Essay_1_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay2">2. Jelaskan relevansi (hubungan) antara perintah "taat kepada Ulil Amri" dalam Q.S. An-Nisa: 59 dengan ketaatan Anda terhadap tata tertib di sekolah! *</label>
+                        <textarea id="essay2" name="Essay_2_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label for="essay3">3. Bagaimana cara Anda menerapkan sikap "Bernalar Kritis" (Profil Pelajar Pancasila) saat mendapatkan informasi di media sosial, berdasarkan semangat verifikasi dalam Q.S. An-Nisa: 59? *</label>
+                        <textarea id="essay3" name="Essay_3_Jawaban" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📤 KIRIM HASIL UJI FORMATIF</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                        *Dengan mengklik tombol kirim, Anda menyetujui pengiriman data jawaban ke pengajar melalui FormSubmit.co.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Navigasi Bawah -->
+            <div class="nav-buttons">
+                <a href="index.html" class="btn-nav">← Kembali ke Daftar Isi</a>
+                <a href="2.html" class="btn-nav">Pertemuan 2: Menghafal Ayat →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Junaidi — ABI CENTER</p>
+        <p>📧 <a href="mailto:bukittinngijunaidi@gmail.com">bukittinngijunaidi@gmail.com</a></p>
+        <p>"Pendidikan adalah doa yang diwujudkan dengan karya, warisan yang tak pernah habis dimakan zaman."</p>
+    </footer>
+
+    <!-- JavaScript Sederhana untuk Validasi Tambahan (Opsional, HTML5 'required' sudah menangani sebagian besar) -->
+    <script>
+        // Set tanggal hari ini secara otomatis
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function validateForm() {
+            // Fungsi ini memastikan form terisi sebelum dikirim ke FormSubmit
+            // FormSubmit akan menangani pengiriman email yang rapi karena kita menggunakan name="..." yang deskriptif
+            // dan _template="table"
+            const nama = document.getElementById('nama').value;
+            if(nama.trim() === "") {
+                alert("Harap isi Nama Lengkap Anda!");
+                return false;
+            }
+            
+            // Konfirmasi sebelum mengirim
+            return confirm("Apakah Anda yakin ingin mengirimkan jawaban ini? Data akan dikirim ke sistem pengajar.");
+        }
+    </script>
+</body>
+</html>
